@@ -1,0 +1,638 @@
+{
+  "measuredAt": "2026-11-28T05:37:08.847Z",
+  "runsPerClip": 3,
+  "mode": "ci",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/136.0.7103.25 Safari/537.36",
+    "hardwareConcurrency": 2,
+    "crossOriginIsolated": false,
+    "webGpuAvailable": true,
+    "wasmBackend": "Web Worker + onnxruntime-web WASM SIMD (single-threaded, matching whisperweb.dev headers)"
+  },
+  "results": [
+    {
+      "id": "tiny-en-int8",
+      "modelId": "Xenova/whisper-tiny.en",
+      "label": "whisper-tiny.en (int8 quantized)",
+      "quantized": true,
+      "multilingual": false,
+      "onnxMB": 39,
+      "loadInitSec": 4.87,
+      "clips": {
+        "sample_11s": {
+          "language": "en",
+          "medianSec": 3.46,
+          "minSec": 2.94,
+          "maxSec": 3.62,
+          "runsSec": [
+            3.46,
+            3.62,
+            2.94
+          ],
+          "speedX": 3.18,
+          "rtf": 0.315,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+          "perRun": [
+            {
+              "elapsedSec": 3.46,
+              "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 3.62,
+              "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 2.94,
+              "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            }
+          ]
+        },
+        "ted_60s": {
+          "language": "en",
+          "medianSec": 10.98,
+          "minSec": 10.97,
+          "maxSec": 11.04,
+          "runsSec": [
+            10.97,
+            10.98,
+            11.04
+          ],
+          "speedX": 5.46,
+          "rtf": 0.183,
+          "wer": {
+            "edits": 7,
+            "refWords": 189,
+            "hypWords": 192,
+            "werPct": 3.7
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. Say, you know, you get started maybe a little slowly, but you get enough done in the first week that, with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along, and then I would kind of do this. [LAUGHTER] And that would happen every single paper. But then it came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it up.",
+          "perRun": [
+            {
+              "elapsedSec": 10.97,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. Say, you know, you get started maybe a little slowly, but you get enough done in the first week that, with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along, and then I would kind of do this. [LAUGHTER] And that would happen every single paper. But then it came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it up.",
+              "wer": {
+                "edits": 7,
+                "refWords": 189,
+                "hypWords": 192,
+                "werPct": 3.7
+              }
+            },
+            {
+              "elapsedSec": 10.98,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. Say, you know, you get started maybe a little slowly, but you get enough done in the first week that, with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along, and then I would kind of do this. [LAUGHTER] And that would happen every single paper. But then it came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it up.",
+              "wer": {
+                "edits": 7,
+                "refWords": 189,
+                "hypWords": 192,
+                "werPct": 3.7
+              }
+            },
+            {
+              "elapsedSec": 11.04,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. Say, you know, you get started maybe a little slowly, but you get enough done in the first week that, with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along, and then I would kind of do this. [LAUGHTER] And that would happen every single paper. But then it came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it up.",
+              "wer": {
+                "edits": 7,
+                "refWords": 189,
+                "hypWords": 192,
+                "werPct": 3.7
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tiny-en-fp32",
+      "modelId": "Xenova/whisper-tiny.en",
+      "label": "whisper-tiny.en (fp32)",
+      "quantized": false,
+      "multilingual": false,
+      "onnxMB": 144.5,
+      "loadInitSec": 2.6,
+      "clips": {
+        "sample_11s": {
+          "language": "en",
+          "medianSec": 2.76,
+          "minSec": 2.75,
+          "maxSec": 2.78,
+          "runsSec": [
+            2.78,
+            2.76,
+            2.75
+          ],
+          "speedX": 3.98,
+          "rtf": 0.251,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready. Ask your first question. Pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+          "perRun": [
+            {
+              "elapsedSec": 2.78,
+              "text": "The interview starts when the microphone is ready. Ask your first question. Pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 2.76,
+              "text": "The interview starts when the microphone is ready. Ask your first question. Pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 2.75,
+              "text": "The interview starts when the microphone is ready. Ask your first question. Pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            }
+          ]
+        },
+        "ted_60s": {
+          "language": "en",
+          "medianSec": 11.18,
+          "minSec": 11.06,
+          "maxSec": 11.87,
+          "runsSec": [
+            11.87,
+            11.18,
+            11.06
+          ],
+          "speedX": 5.37,
+          "rtf": 0.186,
+          "wer": {
+            "edits": 7,
+            "refWords": 189,
+            "hypWords": 192,
+            "werPct": 3.7
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would wanna do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along and then I would kind of do this. (audience laughing) And that would happen every single paper. But then came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big of a project. So I planned things out and I decided I kind of had to go something like this. This is how the year were gone. So I'd start off light and I'd bump it up.",
+          "perRun": [
+            {
+              "elapsedSec": 11.87,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would wanna do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along and then I would kind of do this. (audience laughing) And that would happen every single paper. But then came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big of a project. So I planned things out and I decided I kind of had to go something like this. This is how the year were gone. So I'd start off light and I'd bump it up.",
+              "wer": {
+                "edits": 7,
+                "refWords": 189,
+                "hypWords": 192,
+                "werPct": 3.7
+              }
+            },
+            {
+              "elapsedSec": 11.18,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would wanna do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along and then I would kind of do this. (audience laughing) And that would happen every single paper. But then came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big of a project. So I planned things out and I decided I kind of had to go something like this. This is how the year were gone. So I'd start off light and I'd bump it up.",
+              "wer": {
+                "edits": 7,
+                "refWords": 189,
+                "hypWords": 192,
+                "werPct": 3.7
+              }
+            },
+            {
+              "elapsedSec": 11.06,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would wanna do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along and then I would kind of do this. (audience laughing) And that would happen every single paper. But then came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big of a project. So I planned things out and I decided I kind of had to go something like this. This is how the year were gone. So I'd start off light and I'd bump it up.",
+              "wer": {
+                "edits": 7,
+                "refWords": 189,
+                "hypWords": 192,
+                "werPct": 3.7
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "base-en-fp32",
+      "modelId": "Xenova/whisper-base.en",
+      "label": "whisper-base.en (fp32)",
+      "quantized": false,
+      "multilingual": false,
+      "onnxMB": 277.6,
+      "loadInitSec": 4.54,
+      "clips": {
+        "sample_11s": {
+          "language": "en",
+          "medianSec": 5.26,
+          "minSec": 5.16,
+          "maxSec": 5.31,
+          "runsSec": [
+            5.31,
+            5.26,
+            5.16
+          ],
+          "speedX": 2.09,
+          "rtf": 0.478,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+          "perRun": [
+            {
+              "elapsedSec": 5.31,
+              "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 5.26,
+              "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 5.16,
+              "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            }
+          ]
+        },
+        "ted_60s": {
+          "language": "en",
+          "medianSec": 20.19,
+          "minSec": 19.43,
+          "maxSec": 20.2,
+          "runsSec": [
+            20.2,
+            19.43,
+            20.19
+          ],
+          "speedX": 2.97,
+          "rtf": 0.337,
+          "wer": {
+            "edits": 5,
+            "refWords": 189,
+            "hypWords": 189,
+            "werPct": 2.6
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out and I decided it kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it on",
+          "perRun": [
+            {
+              "elapsedSec": 20.2,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out and I decided it kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it on",
+              "wer": {
+                "edits": 5,
+                "refWords": 189,
+                "hypWords": 189,
+                "werPct": 2.6
+              }
+            },
+            {
+              "elapsedSec": 19.43,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out and I decided it kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it on",
+              "wer": {
+                "edits": 5,
+                "refWords": 189,
+                "hypWords": 189,
+                "werPct": 2.6
+              }
+            },
+            {
+              "elapsedSec": 20.19,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out and I decided it kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it on",
+              "wer": {
+                "edits": 5,
+                "refWords": 189,
+                "hypWords": 189,
+                "werPct": 2.6
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "base-multi-int8",
+      "modelId": "Xenova/whisper-base",
+      "label": "whisper-base (multilingual int8)",
+      "quantized": true,
+      "multilingual": true,
+      "onnxMB": 73.3,
+      "loadInitSec": 1.95,
+      "clips": {
+        "sample_11s": {
+          "language": "en",
+          "medianSec": 4.69,
+          "minSec": 4.54,
+          "maxSec": 4.71,
+          "runsSec": [
+            4.54,
+            4.71,
+            4.69
+          ],
+          "speedX": 2.34,
+          "rtf": 0.427,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes, then check the clip before you share it.",
+          "perRun": [
+            {
+              "elapsedSec": 4.54,
+              "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes, then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 4.71,
+              "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes, then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 4.69,
+              "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes, then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            }
+          ]
+        },
+        "ted_60s": {
+          "language": "en",
+          "medianSec": 18.98,
+          "minSec": 18.93,
+          "maxSec": 19.12,
+          "runsSec": [
+            18.98,
+            19.12,
+            18.93
+          ],
+          "speedX": 3.16,
+          "rtf": 0.316,
+          "wer": {
+            "edits": 4,
+            "refWords": 189,
+            "hypWords": 188,
+            "werPct": 2.1
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now when a normal student writes a paper, they might spread the workout a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along. And then I would kind of do this. [laughter] And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year would go. So I'd start off light and I'd bump it up.",
+          "perRun": [
+            {
+              "elapsedSec": 18.98,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now when a normal student writes a paper, they might spread the workout a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along. And then I would kind of do this. [laughter] And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year would go. So I'd start off light and I'd bump it up.",
+              "wer": {
+                "edits": 4,
+                "refWords": 189,
+                "hypWords": 188,
+                "werPct": 2.1
+              }
+            },
+            {
+              "elapsedSec": 19.12,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now when a normal student writes a paper, they might spread the workout a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along. And then I would kind of do this. [laughter] And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year would go. So I'd start off light and I'd bump it up.",
+              "wer": {
+                "edits": 4,
+                "refWords": 189,
+                "hypWords": 188,
+                "werPct": 2.1
+              }
+            },
+            {
+              "elapsedSec": 18.93,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now when a normal student writes a paper, they might spread the workout a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along. And then I would kind of do this. [laughter] And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year would go. So I'd start off light and I'd bump it up.",
+              "wer": {
+                "edits": 4,
+                "refWords": 189,
+                "hypWords": 188,
+                "werPct": 2.1
+              }
+            }
+          ]
+        },
+        "minds14_es": {
+          "language": "es",
+          "medianSec": 4.48,
+          "minSec": 4.44,
+          "maxSec": 4.48,
+          "runsSec": [
+            4.48,
+            4.48,
+            4.44
+          ],
+          "speedX": 3.81,
+          "rtf": 0.263,
+          "wer": {
+            "edits": 16,
+            "refWords": 21,
+            "hypWords": 29,
+            "werPct": 76.2
+          },
+          "text": "Hola buenas, haber algún problema con vuestra aplicación, resulta que quiero hacer una transferencia bancaria, una cuenta conocida pero me da error la aplicación, a ver qué puede ser.",
+          "perRun": [
+            {
+              "elapsedSec": 4.48,
+              "text": "Hola buenas, haber algún problema con vuestra aplicación, resulta que quiero hacer una transferencia bancaria, una cuenta conocida pero me da error la aplicación, a ver qué puede ser.",
+              "wer": {
+                "edits": 16,
+                "refWords": 21,
+                "hypWords": 29,
+                "werPct": 76.2
+              }
+            },
+            {
+              "elapsedSec": 4.48,
+              "text": "Hola buenas, haber algún problema con vuestra aplicación, resulta que quiero hacer una transferencia bancaria, una cuenta conocida pero me da error la aplicación, a ver qué puede ser.",
+              "wer": {
+                "edits": 16,
+                "refWords": 21,
+                "hypWords": 29,
+                "werPct": 76.2
+              }
+            },
+            {
+              "elapsedSec": 4.44,
+              "text": "Hola buenas, haber algún problema con vuestra aplicación, resulta que quiero hacer una transferencia bancaria, una cuenta conocida pero me da error la aplicación, a ver qué puede ser.",
+              "wer": {
+                "edits": 16,
+                "refWords": 21,
+                "hypWords": 29,
+                "werPct": 76.2
+              }
+            }
+          ]
+        },
+        "minds14_de": {
+          "language": "de",
+          "medianSec": 4.25,
+          "minSec": 4.22,
+          "maxSec": 4.31,
+          "runsSec": [
+            4.31,
+            4.22,
+            4.25
+          ],
+          "speedX": 3.13,
+          "rtf": 0.319,
+          "wer": {
+            "edits": 7,
+            "refWords": 26,
+            "hypWords": 29,
+            "werPct": 26.9
+          },
+          "text": "Guten Tag, ich wollte gerne Geld bei den Einzahlen und wollte einfach fragen, wie es geht und dann auch direkt, wie man das Geld auf das Kontur aufweisen kann.",
+          "perRun": [
+            {
+              "elapsedSec": 4.31,
+              "text": "Guten Tag, ich wollte gerne Geld bei den Einzahlen und wollte einfach fragen, wie es geht und dann auch direkt, wie man das Geld auf das Kontur aufweisen kann.",
+              "wer": {
+                "edits": 7,
+                "refWords": 26,
+                "hypWords": 29,
+                "werPct": 26.9
+              }
+            },
+            {
+              "elapsedSec": 4.22,
+              "text": "Guten Tag, ich wollte gerne Geld bei den Einzahlen und wollte einfach fragen, wie es geht und dann auch direkt, wie man das Geld auf das Kontur aufweisen kann.",
+              "wer": {
+                "edits": 7,
+                "refWords": 26,
+                "hypWords": 29,
+                "werPct": 26.9
+              }
+            },
+            {
+              "elapsedSec": 4.25,
+              "text": "Guten Tag, ich wollte gerne Geld bei den Einzahlen und wollte einfach fragen, wie es geht und dann auch direkt, wie man das Geld auf das Kontur aufweisen kann.",
+              "wer": {
+                "edits": 7,
+                "refWords": 26,
+                "hypWords": 29,
+                "werPct": 26.9
+              }
+            }
+          ]
+        },
+        "minds14_fr": {
+          "language": "fr",
+          "medianSec": 4.51,
+          "minSec": 4.5,
+          "maxSec": 4.62,
+          "runsSec": [
+            4.5,
+            4.51,
+            4.62
+          ],
+          "speedX": 3.25,
+          "rtf": 0.307,
+          "wer": {
+            "edits": 24,
+            "refWords": 23,
+            "hypWords": 38,
+            "werPct": 104.3
+          },
+          "text": "Bonjour donc je vais changer de stress donc quelques semaines et donc je vais savoir qu'il a été les démarre de faire un par un mec à de banquets ainsi qu'une chose à faire ou pas.",
+          "perRun": [
+            {
+              "elapsedSec": 4.5,
+              "text": "Bonjour donc je vais changer de stress donc quelques semaines et donc je vais savoir qu'il a été les démarre de faire un par un mec à de banquets ainsi qu'une chose à faire ou pas.",
+              "wer": {
+                "edits": 24,
+                "refWords": 23,
+                "hypWords": 38,
+                "werPct": 104.3
+              }
+            },
+            {
+              "elapsedSec": 4.51,
+              "text": "Bonjour donc je vais changer de stress donc quelques semaines et donc je vais savoir qu'il a été les démarre de faire un par un mec à de banquets ainsi qu'une chose à faire ou pas.",
+              "wer": {
+                "edits": 24,
+                "refWords": 23,
+                "hypWords": 38,
+                "werPct": 104.3
+              }
+            },
+            {
+              "elapsedSec": 4.62,
+              "text": "Bonjour donc je vais changer de stress donc quelques semaines et donc je vais savoir qu'il a été les démarre de faire un par un mec à de banquets ainsi qu'une chose à faire ou pas.",
+              "wer": {
+                "edits": 24,
+                "refWords": 23,
+                "hypWords": 38,
+                "werPct": 104.3
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "host": {
+    "platform": "win32 x64 (10.0.26100)",
+    "cpu": "AMD EPYC 9V74 80-Core Processor                ",
+    "cpuCores": 2,
+    "totalMemoryGB": 8,
+    "browserEngine": "chromium",
+    "browserVersion": "136.0.7103.25"
+  }
+}

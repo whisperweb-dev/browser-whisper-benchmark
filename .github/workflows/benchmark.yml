@@ -1,0 +1,108 @@
+name: Cross-Platform Whisper Browser & Node Benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Warm runs per clip"
+        default: "3"
+        required: false
+
+jobs:
+  browser-matrix:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            browser: chromium
+            label: linux-x64-chromium
+          - os: ubuntu-24.04
+            browser: firefox
+            label: linux-x64-firefox
+          - os: ubuntu-24.04
+            browser: webkit
+            label: linux-x64-webkit
+          - os: windows-latest
+            browser: chromium
+            label: windows-x64-chromium
+          - os: windows-latest
+            browser: firefox
+            label: windows-x64-firefox
+          - os: macos-latest
+            browser: chromium
+            label: macos-arm64-chromium
+          - os: macos-latest
+            browser: webkit
+            label: macos-arm64-webkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install ffmpeg (Linux/macOS/Windows)
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            brew install ffmpeg
+          elif [ "$RUNNER_OS" = "Windows" ]; then
+            choco install ffmpeg -y
+          fi
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run verify:audio
+      - name: Run ${{ matrix.label }} WASM benchmark
+        env:
+          BROWSER: ${{ matrix.browser }}
+          BENCH_RUNS: ${{ github.event.inputs.runs || '3' }}
+          BENCH_MODE: ci
+          OUT_FILE: data/ci-${{ matrix.label }}.json
+        run: npm run bench:playwright
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-${{ matrix.label }}
+          path: data/ci-${{ matrix.label }}.json
+
+  node-matrix:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            label: linux-x64-node
+          - os: windows-latest
+            label: windows-x64-node
+          - os: macos-latest
+            label: macos-arm64-node
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install ffmpeg
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            brew install ffmpeg
+          elif [ "$RUNNER_OS" = "Windows" ]; then
+            choco install ffmpeg -y
+          fi
+      - run: npm ci --ignore-scripts
+      - run: npm run verify:audio
+      - name: Run ${{ matrix.label }} Native ONNX 3-run benchmark
+        env:
+          BENCH_RUNS: ${{ github.event.inputs.runs || '3' }}
+          OUT_FILE: data/ci-${{ matrix.label }}.json
+        run: npm run bench:node
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-${{ matrix.label }}
+          path: data/ci-${{ matrix.label }}.json

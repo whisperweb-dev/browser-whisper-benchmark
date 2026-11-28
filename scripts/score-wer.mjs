@@ -2,31 +2,64 @@ import fs from "node:fs";
 import path from "node:path";
 import { computeWer } from "./wer.mjs";
 
-const refs = JSON.parse(fs.readFileSync(path.resolve("data/reference-transcripts.json"), "utf8"));
-const results = JSON.parse(fs.readFileSync(path.resolve("data/results-2026-11.json"), "utf8"));
-const refMap = Object.fromEntries(refs.clips.map((c) => [c.id, c.referenceTranscript]));
+const refData = JSON.parse(fs.readFileSync(path.resolve("data/reference-transcripts.json"), "utf8"));
+const clipById = new Map(refData.clips.map((c) => [c.id, c]));
 
-console.log("=== Recomputed WER from saved Chrome Web Worker WASM transcripts ===");
-for (const row of results.chromeWasmResults) {
-  const sampleWer = computeWer(refMap.sample_11s, row.sample11sTranscript);
-  const tedWer = computeWer(refMap.ted_60s, row.ted60sTranscript);
-  console.log(
-    `${row.label.padEnd(36)} | 11s WER: ${String(sampleWer.werPct).padStart(4)}% (${sampleWer.edits}/${sampleWer.refWords}) | 60s WER: ${String(tedWer.werPct).padStart(4)}% (${tedWer.edits}/${tedWer.refWords})`
-  );
-  if (tedWer.werPct !== row.ted60sWerPct) {
-    throw new Error(`WER mismatch on Chrome ${row.id}: recomputed ${tedWer.werPct}% vs stored ${row.ted60sWerPct}%`);
+let totalChecked = 0;
+let mismatches = 0;
+
+function checkEntry(scope, modelId, clipId, entry) {
+  const clip = clipById.get(clipId);
+  if (!clip) return;
+  const text = entry.text ?? entry.transcript ?? "";
+  const calc = computeWer(clip.referenceTranscript, text);
+  const storedPct = entry.wer?.werPct ?? entry.werPct;
+  totalChecked++;
+  if (Math.abs(calc.werPct - storedPct) > 0.05) {
+    mismatches++;
+    console.error(`MISMATCH [${scope}] ${modelId} / ${clipId}: stored=${storedPct}% vs recomputed=${calc.werPct}%`);
+  }
+  if (Array.isArray(entry.perRun)) {
+    for (let i = 0; i < entry.perRun.length; i++) {
+      const run = entry.perRun[i];
+      const runCalc = computeWer(clip.referenceTranscript, run.text || "");
+      totalChecked++;
+      if (Math.abs(runCalc.werPct - run.wer.werPct) > 0.05) {
+        mismatches++;
+        console.error(`MISMATCH [${scope} run#${i + 1}] ${modelId} / ${clipId}: stored=${run.wer.werPct}% vs recomputed=${runCalc.werPct}%`);
+      }
+    }
   }
 }
 
-console.log("\n=== Recomputed WER from saved Native Node ONNX transcripts ===");
-for (const row of results.nativeOnnxResults) {
-  const tedWer = computeWer(refMap.ted_60s, row.clips.ted_60s.text);
-  console.log(
-    `${row.label.padEnd(36)} | 60s WER: ${String(tedWer.werPct).padStart(4)}% (${tedWer.edits}/${tedWer.refWords})`
-  );
-  if (tedWer.werPct !== row.clips.ted_60s.wer.werPct) {
-    throw new Error(`WER mismatch on Native ${row.modelId}: recomputed ${tedWer.werPct}% vs stored ${row.clips.ted_60s.wer.werPct}%`);
+// 1. Verify v1.1.0 multi-OS / multi-browser / multilingual dataset
+const v11Path = path.resolve("data/results-2026-11-v1.1.json");
+if (fs.existsSync(v11Path)) {
+  const v11 = JSON.parse(fs.readFileSync(v11Path, "utf8"));
+  for (const env of v11.ciEnvironments || []) {
+    for (const model of env.results || []) {
+      for (const [clipId, entry] of Object.entries(model.clips || {})) {
+        checkEntry(env.envId, model.id, clipId, entry);
+      }
+    }
   }
 }
 
-console.log("\nAll stored WER metrics match independent recomputation from verbatim transcripts.");
+// 2. Verify v1.0.0 Apple M3 Pro Chrome 156 reference dataset
+const v10Path = path.resolve("data/results-2026-11.json");
+if (fs.existsSync(v10Path)) {
+  const v10 = JSON.parse(fs.readFileSync(v10Path, "utf8"));
+  for (const model of v10.browserWasm?.results || []) {
+    for (const [clipId, entry] of Object.entries(model.clips || {})) {
+      checkEntry("local-m3pro-chrome156", model.id, clipId, entry);
+    }
+  }
+  for (const model of v10.nodeNativeOnnx?.results || []) {
+    for (const [clipId, entry] of Object.entries(model.clips || {})) {
+      checkEntry("local-m3pro-node", model.id, clipId, entry);
+    }
+  }
+}
+
+console.log(`Verified ${totalChecked} transcript WER entries across v1.0.0 + v1.1.0 (${mismatches} mismatches).`);
+if (mismatches > 0) process.exit(1);

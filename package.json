@@ -1,18 +1,22 @@
 {
   "name": "browser-whisper-benchmark",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Reproducible Chrome Web Worker WASM and native Node ONNX benchmarks for local Whisper speech-to-text (whisperweb.dev).",
+  "description": "Reproducible cross-OS, cross-browser (Chromium, Firefox, WebKit) WASM and native Node ONNX benchmarks for local Whisper speech-to-text across English, Spanish, German, and French (whisperweb.dev).",
   "license": "MIT",
   "scripts": {
     "verify:audio": "node scripts/verify-audio.mjs",
     "bench:node": "node scripts/bench-node.mjs",
     "bench:browser": "node browser/server.mjs",
+    "bench:playwright": "node scripts/bench-playwright.mjs",
     "score:wer": "node scripts/score-wer.mjs"
   },
   "dependencies": {
     "@xenova/transformers": "2.17.2"
+  },
+  "devDependencies": {
+    "playwright": "1.52.0"
   },
   "engines": {
     "node": ">=20.0.0"

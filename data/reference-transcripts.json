@@ -1,32 +1,74 @@
 {
-  "schemaVersion": "2026-11-27",
+  "schemaVersion": "2026-11-28-v1.1",
   "clips": [
     {
       "id": "sample_11s",
+      "language": "en",
       "filename": "sample.mp3",
-      "label": "Studio interview sample (11.0s)",
+      "label": "Studio interview sample (11.0s, EN)",
       "url": "https://whisperweb.dev/audio-tools/sample.mp3",
+      "license": "Whisper Web public sample",
       "sha256": "07b46d0b13eee3fc5099f0f47b9272406b75bbe8bc3bfb3c007797cfc35636e1",
       "durationSec": 10.99,
       "referenceTranscript": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it."
     },
     {
       "id": "jfk_11s",
+      "language": "en",
       "filename": "jfk.wav",
-      "label": "JFK 1961 archival broadcast (11.0s)",
+      "label": "JFK 1961 archival broadcast (11.0s, EN)",
       "url": "https://cdn.whisperweb.dev/assets/samples/jfk.wav",
+      "license": "Public domain (1961 US Presidential Inaugural Address)",
       "sha256": "aa81c2552465568567e670f3823117e633900d16bd6202346a72f3c8464c74c8",
       "durationSec": 11.0,
       "referenceTranscript": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country"
     },
     {
       "id": "ted_60s",
+      "language": "en",
       "filename": "ted_60_16k.wav",
-      "label": "Continuous conference talk (60.0s)",
+      "label": "Continuous conference talk (60.0s, EN)",
       "url": "https://cdn.whisperweb.dev/assets/samples/ted_60_16k.wav",
+      "license": "TED talk excerpt (public benchmark clip)",
       "sha256": "c118a98686f286284bf8d69a9049ef48e3031338609d9db970fb00ec7ab04948",
       "durationSec": 60.0,
       "referenceTranscript": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that, with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually, the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you are supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out, and I decided I kind of had to go something like this. This is how the year would go. So I would start off light, and I would bump it up."
+    },
+    {
+      "id": "minds14_es",
+      "language": "es",
+      "filename": "minds14_es_16k.wav",
+      "localPath": "audio-samples/minds14_es_16k.wav",
+      "label": "Conversational banking request (17.1s, ES)",
+      "source": "PolyAI/minds14 (es-ES, train row 0)",
+      "license": "CC-BY-4.0 (PolyAI/minds14)",
+      "sha256": "35974fb4c36d22187a8bc0edb5f62fb8f96eb246f47ec17c7d7dc5bff0fcb4e6",
+      "durationSec": 17.07,
+      "referenceTranscript": "hola buenas a ver tengo un problema con vuestra aplicación resulta que quiero hacer una transferencia bancaria a una cuenta conocida"
+    },
+    {
+      "id": "minds14_de",
+      "language": "de",
+      "filename": "minds14_de_16k.wav",
+      "localPath": "audio-samples/minds14_de_16k.wav",
+      "label": "Conversational banking request (13.3s, DE)",
+      "source": "PolyAI/minds14 (de-DE, train row 4)",
+      "license": "CC-BY-4.0 (PolyAI/minds14)",
+      "sha256": "ece11b72118b6d967a913b3992337bc07a9275d5543ed28e9dfccd58495d3709",
+      "durationSec": 13.31,
+      "referenceTranscript": "guten Tag ich wollte gerne Geld einzahlen und wollte einmal fragen wie es geht und dann auch direkt wie man das Geld aufs Konto überweisen kann"
+    },
+    {
+      "id": "minds14_fr",
+      "language": "fr",
+      "filename": "minds14_fr_16k.wav",
+      "localPath": "audio-samples/minds14_fr_16k.wav",
+      "label": "Conversational banking request (14.7s, FR)",
+      "source": "PolyAI/minds14 (fr-FR, train row 2)",
+      "license": "CC-BY-4.0 (PolyAI/minds14)",
+      "sha256": "c14e0c4d0168912adeb423caf8c70ec03ceec02532e823cd486d5665d1811164",
+      "durationSec": 14.68,
+      "referenceTranscript": "bonjour ok je vais changer d'adresse et je voulais savoir quelles étaient les démarches à faire quelque chose à faire ou pas"
     }
   ]
 }

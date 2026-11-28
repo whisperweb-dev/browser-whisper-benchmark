@@ -1,92 +1,107 @@
-# Browser Whisper Benchmark (2026)
+# Browser Whisper WASM Benchmark (`v1.1.0`)
 
-Reproducible benchmark harness, audio checksums, verbatim model transcripts, and Word Error Rate (WER) scoring code for local ONNX Whisper transcription in **Chrome Web Worker WASM SIMD** and **native Node ONNX CPU** using `@xenova/transformers@2.17.2`.
+Reproducible, open-source benchmark suite measuring **in-browser Whisper (`@xenova/transformers@2.17.2` + `onnxruntime-web` WASM SIMD in a dedicated Web Worker)** against **native multi-threaded `onnxruntime-node`** across **Linux x64, Windows x64, and macOS arm64** and **Chromium, WebKit (Safari engine), and Firefox (SpiderMonkey)**.
 
-- **Readable analysis & recommendations:** [whisperweb.dev/blog/browser-whisper-speed-accuracy-benchmark-2026](https://whisperweb.dev/blog/browser-whisper-speed-accuracy-benchmark-2026)
-- **Live 1-click browser demo (exact 11s clip used below):** [whisperweb.dev/audio-to-text](https://whisperweb.dev/audio-to-text)
-- **Raw data:** [`data/results-2026-11.json`](data/results-2026-11.json) · [`data/results-2026-11.csv`](data/results-2026-11.csv)
+Published by **[Whisper Web](https://whisperweb.dev)** (`https://whisperweb.dev/blog/browser-whisper-benchmark-2026`).
 
 ---
 
-## Measured Results (Nov 28, 2026 — Apple M3 Pro)
+## Key Findings (`v1.1.0` — November 2026, 3 Warm Runs per Clip)
 
-### 1. Chrome 156 Web Worker WASM SIMD (3 warm runs per model)
-
-Measured in **Chromium 156** (`crossOriginIsolated=false`, single-threaded `onnxruntime-web` WASM SIMD inside a dedicated Web Worker, matching `whisperweb.dev` production headers) on an **Apple M3 Pro (11-core CPU, 18 GB RAM, macOS arm64)**. Each model completed a 3-second warm-up pass followed by **3 timed warm runs** per clip.
-
-| Model configuration | ONNX size | Cached init | 11s studio clip median `[min–max]` | 60s TED talk median `[min–max]` | Speed | 60s WER | vs Native CPU |
-| :--- | ---: | ---: | :--- | :--- | ---: | ---: | ---: |
-| `Xenova/whisper-tiny.en` (`int8`) | 39.0 MB | 1.70s | 9.26s `[9.12–9.42]` | **35.21s** `[34.30–36.03]` | 1.70× RT | 3.7% (7/189) | 5.0× |
-| `Xenova/whisper-tiny.en` (`fp32`) | 144.5 MB | 1.43s | 2.58s `[2.53–2.73]` | **10.76s** `[10.51–11.08]` | **5.58× RT** | 3.7% (7/189) | 2.4× |
-| `Xenova/whisper-base.en` (`int8`) | 73.3 MB | 1.39s | 5.86s `[5.65–5.87]` | **24.08s** `[24.02–24.14]` | 2.49× RT | 3.2% (6/189) | 2.7× |
-| `Xenova/whisper-base.en` (`fp32`) | 277.6 MB | 2.28s | 6.22s `[5.53–8.84]` | **17.70s** `[15.92–17.90]` | 3.39× RT | **2.6%** (5/189) | 3.2× |
-| `Xenova/whisper-base` (`multilingual int8`) | 73.3 MB | 0.72s | 5.14s `[5.12–5.19]` | **20.94s** `[20.43–21.08]` | 2.87× RT | **2.1%** (4/189) | 2.3× |
-
-All 5 Chrome WASM configurations scored **0.0% WER** on the 11-second studio interview clip. Complete verbatim transcripts for every Chrome and native run are stored in [`data/results-2026-11.json`](data/results-2026-11.json).
-
-### 2. Native Node ONNX Runtime CPU Baseline (7 configurations × 3 clips)
-
-Measured on the same **Apple M3 Pro** using `Node v24.18.0` and `@xenova/transformers@2.17.2` with `chunk_length_s=30, stride_length_s=5, top_k=0, do_sample=false, return_timestamps=true`.
-
-| Model configuration | ONNX size | 11s studio | 11s JFK | 60s TED talk | 60s WER |
-| :--- | ---: | ---: | ---: | ---: | :--- |
-| `Xenova/whisper-tiny.en` (`int8`) | 39.0 MB | 1.45s (7.6×) | 0.98s (11.2×) | 7.08s (8.5×) | 3.2% (6/189) |
-| `Xenova/whisper-tiny.en` (`fp32`) | 144.5 MB | 0.94s (11.7×) | 0.62s (17.7×) | 4.44s (13.5×) | 3.7% (7/189) |
-| `Xenova/whisper-tiny` (`multilingual int8`) | 39.0 MB | 1.36s (8.1×) | 0.92s (12.0×) | 8.24s (7.3×) | **58.7%** (chunk-seam loop) |
-| `Xenova/whisper-base.en` (`int8`) | 73.3 MB | 2.03s (5.4×) | 1.33s (8.3×) | 9.03s (6.6×) | 3.7% (7/189) |
-| `Xenova/whisper-base.en` (`fp32`) | 277.6 MB | 1.40s (7.9×) | 0.95s (11.6×) | 5.56s (10.8×) | **2.6%** (5/189) |
-| `Xenova/whisper-base` (`multilingual int8`) | 73.3 MB | 1.90s (5.8×) | 1.29s (8.5×) | 9.12s (6.6×) | 3.2% (6/189) |
-| `Xenova/whisper-small.en` (`int8`) | 237.6 MB | 4.10s (2.7×) | 3.07s (3.6×) | 22.36s (2.7×) | **33.9% raw** (0.0% pre-cutoff) |
+1. **Bit-for-bit identical browser WASM accuracy across all OSes and engines**: Across Linux x64, Windows x64, and macOS arm64 in Chromium 136, WebKit 18.4, and Chrome 156, `ted_60s` (60.0s TED talk) produces identical WER: `base` multilingual `int8` **2.1%**, `base.en` `fp32` **2.6%**, `tiny.en` `fp32`/`int8` **3.7%**.
+2. **Chromium & WebKit run 2.8×–8.6× faster than real time; Firefox SpiderMonkey is ~8× slower on single-threaded WASM**:
+   - On identical AMD EPYC 9V74 x64 runners, Linux Chromium (`5.40× RT`) and Windows Chromium (`5.37× RT`) are within 1–3% of each other, and Linux WebKit (`4.99× RT`) trails by <10%.
+   - On Apple Silicon (`macos-arm64`), **WebKit 18.4 actually beats Chromium 136 on `int8` quantized models** (`tiny.en int8`: `7.49×` vs `6.22× RT`; `base` multilingual `int8`: `4.08×` vs `3.85× RT`), while Chromium leads on `fp32` (`8.55×` vs `7.25× RT`).
+   - On the same Linux x64 runner, **Firefox (SpiderMonkey WASM)** measured `0.64× RT` (`93.38s [93.11–93.54]`) on `tiny.en fp32` and `0.59× RT` (`102.46s [102.12–102.54]`) on `tiny.en int8`, timing out at 18 minutes during `base.en fp32`.
+3. **Honest non-English telephony boundary (`PolyAI/minds14`, CC-BY-4.0, 8 kHz phone speech)**:
+   - While free browser-local `whisper-base` achieves **2.1%–2.6% WER** on clean English speech, accuracy degrades sharply on real 8 kHz non-English phone audio: **26.9% WER** on German (`minds14_de`), **76.2% WER** on Spanish (`minds14_es`, partly affected by early reference truncation on the final spoken clause), and **104.3% WER** on French (`minds14_fr`), with `tiny` multilingual looping on French (`1921.7% WER`).
+   - **Practical boundary**: Browser-local Whisper `tiny`/`base` is fast and accurate for clean English; noisy 8 kHz telephony and non-English production workloads benefit from larger cloud models such as Whisper `large-v3` (used in Whisper Web Unlimited Cloud).
 
 ---
 
-## Independent Verification & Reproduction
+## 1. Cross-OS & Cross-Browser Matrix (`ted_60s`, 60.0s Clean English, 3 Warm Runs)
 
-### Prerequisites
-- Node.js `>= 20`
-- `ffmpeg` on `PATH` (for converting downloaded source audio to 16 kHz mono WAV)
+All browser runs execute inside a dedicated Web Worker with single-threaded WASM SIMD (`crossOriginIsolated: false`, matching `https://whisperweb.dev` headers). All Node runs execute multi-threaded native `onnxruntime-node` on Node.js `v24.22.3`. Values show **median `[min–max]`**.
 
-### 1. Independently recompute every WER from saved verbatim transcripts (no download required)
+| Environment | CPU / Runner | Engine | `tiny.en (fp32)` | `tiny.en (int8)` | `base.en (fp32)` | `base` multi (`int8`) |
+|---|---|---|---|---|---|---|
+| **macOS arm64 (CI)** | Apple M2 Pro (5 vCPU) | Chromium 136 WASM | **7.02s** `[6.90–7.29]` (**8.55×**) | 9.64s `[8.71–10.02]` (6.22×) | **12.00s** `[11.76–12.11]` (**5.00×**) | 15.58s `[15.34–15.74]` (3.85×) |
+| **macOS arm64 (CI)** | Apple M2 Pro (5 vCPU) | WebKit 18.4 WASM | 8.28s `[7.36–8.47]` (7.25×) | **8.01s** `[7.74–8.82]` (**7.49×**) | 14.09s `[12.58–14.23]` (4.26×) | **14.71s** `[14.22–15.62]` (**4.08×**) |
+| **macOS arm64 (Local)** | Apple M3 Pro (11 cores) | Chrome 156 WASM | 10.76s `[10.51–11.08]` (5.58×) | 35.21s `[34.30–36.03]` (1.70×) | 17.70s `[15.92–17.90]` (3.39×) | 20.94s `[20.43–21.08]` (2.87×) |
+| **Linux x64 (CI)** | AMD EPYC 9V74 (2 vCPU) | Chromium 136 WASM | 11.12s `[11.12–11.21]` (5.40×) | 11.13s `[11.06–11.17]` (5.39×) | 19.58s `[19.56–19.62]` (3.06×) | 19.19s `[19.18–19.23]` (3.13×) |
+| **Windows x64 (CI)** | AMD EPYC 9V74 (2 vCPU) | Chromium 136 WASM | 11.18s `[11.06–11.87]` (5.37×) | 10.98s `[10.97–11.04]` (5.46×) | 20.19s `[19.43–20.20]` (2.97×) | 18.98s `[18.93–19.12]` (3.16×) |
+| **Linux x64 (CI)** | AMD EPYC 9V74 (2 vCPU) | WebKit 18.4 WASM | 12.02s `[11.17–12.19]` (4.99×) | 11.43s `[11.24–11.44]` (5.25×) | 21.61s `[19.54–24.17]` (2.78×) | 20.49s `[20.27–20.61]` (2.93×) |
+| **Linux x64 (CI)** | AMD EPYC 9V74 (2 vCPU) | Firefox WASM | 93.38s `[93.11–93.54]` (0.64×) | 102.46s `[102.12–102.54]` (0.59×) | Timed out (>18m; `11s` = 61.31s) | Not reached |
+| **macOS arm64 (CI)** | Apple M2 Pro (5 vCPU) | Node 24 Native ONNX | **4.37s** `[4.31–4.39]` (**13.73×**) | 7.18s `[7.07–7.43]` (8.36×) | **6.23s** `[5.95–6.39]` (**9.63×**) | 10.93s `[9.41–11.71]` (5.49×) |
+| **Windows x64 (CI)** | AMD EPYC 7763 (2 vCPU) | Node 24 Native ONNX | 8.83s `[8.77–9.09]` (6.80×) | 9.17s `[9.09–9.29]` (6.54×) | 12.19s `[12.01–12.23]` (4.92×) | 13.21s `[12.92–14.13]` (4.54×) |
+| **Linux x64 (CI)** | AMD EPYC 7763 (2 vCPU) | Node 24 Native ONNX | 10.72s `[10.69–11.05]` (5.60×) | 11.27s `[11.26–11.34]` (5.32×) | 13.73s `[13.68–13.74]` (4.37×) | 15.28s `[15.25–17.44]` (3.93×) |
+
+---
+
+## 2. Multilingual Real Human Telephony Benchmark (`PolyAI/minds14`, CC-BY-4.0)
+
+Evaluated with `Xenova/whisper-base` (`int8`, auto-detected language, 3 warm runs per clip) across all browser WASM environments (identical WER across Linux/Windows/macOS Chromium & WebKit):
+
+| Clip ID | Language | Source & Audio Characteristics | Duration | Browser `base` (`int8`) WER | Linux Chromium Median | macOS Chromium Median |
+|---|---|---|---|---|---|---|
+| `ted_60s` | English (`en`) | Clean studio TED talk (16 kHz) | 60.00s | **2.1%** (4 / 189 words) | 19.19s (3.13×) | 15.58s (3.85×) |
+| `minds14_de` | German (`de`) | `PolyAI/minds14` telephony speech (8 kHz → 16 kHz) | 13.31s | **26.9%** (7 / 26 words) | 4.38s (3.04×) | 3.58s (3.72×) |
+| `minds14_es` | Spanish (`es`) | `PolyAI/minds14` telephony speech (8 kHz → 16 kHz)* | 17.07s | **76.2%** (16 / 21 words)* | 4.61s (3.70×) | 3.75s (4.55×) |
+| `minds14_fr` | French (`fr`) | `PolyAI/minds14` telephony speech (8 kHz → 16 kHz) | 14.68s | **104.3%** (24 / 23 words) | 4.60s (3.19×) | 3.69s (3.98×) |
+
+\* *Note on `minds14_es`: the verbatim hypothesis captures the speaker's closing clause (`"pero me da error la aplicación, a ver qué puede ser"`) which is omitted from the upstream `PolyAI/minds14` reference string; both full reference and verbatim hypothesis are preserved in `data/results-2026-11-v1.1.json` for transparent inspection.*
+
+---
+
+## 3. Verified Audio Fixtures (SHA-256)
+
+| Clip ID | Language | Duration | License / Attribution | SHA-256 |
+|---|---|---|---|---|
+| `sample_11s` | `en` | 11.00s | Whisper Web public sample | `07b46d0b13eee3fc5099f0f47b9272406b75bbe8bc3bfb3c007797cfc35636e1` |
+| `jfk_11s` | `en` | 11.00s | Public domain (JFK 1961 inaugural excerpt) | `aa81c2552465568567e670f3823117e633900d16bd6202346a72f3c8464c74c8` |
+| `ted_60s` | `en` | 60.00s | Whisper.cpp / TED public benchmark fixture | `c118a98686f286284bf8d69a9049ef48e3031338609d9db970fb00ec7ab04948` |
+| `minds14_es` | `es` | 17.07s | `PolyAI/minds14` (`CC-BY-4.0`, bundled in `audio-samples/`) | `35974fb4c36d22187a8bc0edb5f62fb8f96eb246f47ec17c7d7dc5bff0fcb4e6` |
+| `minds14_de` | `de` | 13.31s | `PolyAI/minds14` (`CC-BY-4.0`, bundled in `audio-samples/`) | `ece11b72118b6d967a913b3992337bc07a9275d5543ed28e9dfccd58495d3709` |
+| `minds14_fr` | `fr` | 14.68s | `PolyAI/minds14` (`CC-BY-4.0`, bundled in `audio-samples/`) | `c14e0c4d0168912adeb423caf8c70ec03ceec02532e823cd486d5665d1811164` |
+
+---
+
+## 4. Reproduce Locally or in CI
+
+Requires **Node.js 22.15+ / 24+** and `ffmpeg`.
 
 ```bash
-npm run score:wer
-```
+# 1. Install pinned dependencies (skip optional sharp native build)
+npm ci --ignore-scripts
 
-### 2. Download test audio and verify exact SHA-256 checksums
-
-```bash
-npm install
+# 2. Download English fixtures & verify SHA-256 of all 6 English + Multilingual clips
 npm run verify:audio
-```
 
-Verified checksums ([`data/reference-transcripts.json`](data/reference-transcripts.json)):
-- `sample.mp3` (11.0s studio interview): `07b46d0b13eee3fc5099f0f47b9272406b75bbe8bc3bfb3c007797cfc35636e1`
-- `jfk.wav` (11.0s 1961 broadcast): `aa81c2552465568567e670f3823117e633900d16bd6202346a72f3c8464c74c8`
-- `ted_60_16k.wav` (60.0s conference talk): `c118a98686f286284bf8d69a9049ef48e3031338609d9db970fb00ec7ab04948`
+# 3. Independently recompute all 544 stored WER entries from verbatim transcripts
+npm run score:wer
 
-### 3. Run the Chrome / Edge / Safari Web Worker WASM benchmark on your own machine
+# 4. Run 3-run headless browser WASM benchmark (chromium | firefox | webkit)
+npx playwright install chromium
+BROWSER=chromium BENCH_RUNS=3 npm run bench:playwright
 
-```bash
-npm run bench:browser
-# Then open http://127.0.0.1:4199/?runs=3 in your browser.
-# Results are saved automatically to data/chrome-run-latest.json.
-```
-
-### 4. Run the native Node ONNX CPU baseline
-
-```bash
+# 5. Run 3-run native Node ONNX benchmark
 BENCH_RUNS=3 npm run bench:node
-# Results are saved to data/node-run-latest.json.
 ```
 
 ---
 
-## Disclosed Limitations
+## 5. Repository Contents
 
-- All three clips are English (82 seconds total) measured on a single Apple M3 Pro machine; the multilingual model's 2.1%–3.2% WER on English speech does not establish equivalent accuracy across all 99 languages.
-- Browser measurements reflect single-threaded `onnxruntime-web` WASM SIMD (`crossOriginIsolated=false`) and do not yet include separate WebGPU or mobile Safari/Android runs.
-- Small 1–2 word WER differences between native Node ONNX and Chrome WASM SIMD reflect runtime int8 kernel/numerical differences between `onnxruntime-node` and `onnxruntime-web`.
+- [`data/results-2026-11-v1.1.json`](data/results-2026-11-v1.1.json) — Consolidated `v1.1.0` dataset (8 cloud CI environments + local M3 Pro reference + per-run timings + verbatim transcripts).
+- [`data/results-2026-11-v1.1.csv`](data/results-2026-11-v1.1.csv) — Flat 136-row CSV for spreadsheet / pandas analysis.
+- [`data/ci-runs/`](data/ci-runs/) — All 8 raw per-environment JSON artifacts (`ci-linux-x64-*`, `ci-windows-x64-*`, `ci-macos-arm64-*`).
+- [`data/reference-transcripts.json`](data/reference-transcripts.json) — Ground-truth transcripts, SHA-256 hashes, and licenses.
+- [`scripts/wer.mjs`](scripts/wer.mjs) & [`scripts/score-wer.mjs`](scripts/score-wer.mjs) — Unicode-aware WER implementation and independent 544-entry verifier.
+- [`.github/workflows/benchmark.yml`](.github/workflows/benchmark.yml) — Cross-OS / cross-browser GitHub Actions workflow template (`workflow_dispatch`).
+
+---
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+Code and benchmark data are released under the **MIT License** ([`LICENSE`](LICENSE)).  
+Bundled Spanish, German, and French speech samples in `audio-samples/` are derived from **[PolyAI/minds14](https://huggingface.co/datasets/PolyAI/minds14)** under **CC-BY-4.0**.

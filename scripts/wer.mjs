@@ -1,12 +1,12 @@
 /**
- * Shared text normalization and Levenshtein Word Error Rate (WER) scorer.
+ * Shared Unicode-aware text normalization and Levenshtein Word Error Rate (WER) scorer.
  *
  * Normalization policy:
  * 1. Strip bracketed non-speech stage cues such as [LAUGHTER] or (audience laughing).
- * 2. Lowercase all text.
- * 3. Expand contractions used in the benchmark clips (you're -> you are, I'd -> I would, wanna -> want to).
- * 4. Normalize hyphenated "90-page" to "90 page".
- * 5. Remove remaining punctuation and collapse whitespace.
+ * 2. Lowercase via Unicode toLowerCase().
+ * 3. Expand English contractions used in the benchmark clips (you're -> you are, I'd -> I would, wanna -> want to).
+ * 4. Normalize hyphenated "90-page" -> "90 page" and French elisions (d'adresse -> d adresse) uniformly via punctuation split.
+ * 5. Keep all Unicode letters and digits (\p{L}\p{N}) so Spanish/German/French diacritics (á, é, ö, ü, ß, à, etc.) are preserved accurately.
  */
 export function normalizeWords(text) {
   return String(text || "")
@@ -16,7 +16,7 @@ export function normalizeWords(text) {
     .replace(/\bi['’]d\b/g, "i would")
     .replace(/\bwanna\b/g, "want to")
     .replace(/90-page/g, "90 page")
-    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
     .replace(/\s+/g, " ")
     .trim()
     .split(" ")

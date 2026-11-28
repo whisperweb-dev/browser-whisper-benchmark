@@ -2,15 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Browser Whisper WASM Benchmark (3-Run Median + Verbatim Transcripts)</title>
+  <title>Browser Whisper WASM Benchmark (v1.1.0)</title>
   <style>
     body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; max-width: 960px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
     pre { background: #111; color: #eee; padding: 1rem; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; }
   </style>
 </head>
 <body>
-  <h1>Browser Whisper Web Worker WASM Benchmark</h1>
-  <p>Runs 3 warm passes per model (after a 3-second warm-up) using <code>@xenova/transformers@2.17.2</code> in a dedicated Web Worker with single-threaded WASM SIMD (<code>crossOriginIsolated=false</code>, matching whisperweb.dev headers).</p>
+  <h1>Browser Whisper Web Worker WASM Benchmark (v1.1.0)</h1>
   <pre id="log">Starting Web Worker...</pre>
   <script type="module">
     const logEl = document.getElementById("log");
@@ -21,6 +20,7 @@
 
     const params = new URLSearchParams(location.search);
     const runs = Number(params.get("runs") || 3);
+    const mode = params.get("mode") || "full";
 
     const worker = new Worker("/worker.mjs", { type: "module" });
     worker.onmessage = async (e) => {
@@ -30,6 +30,7 @@
         const report = {
           measuredAt: new Date().toISOString(),
           runsPerClip: runs,
+          mode,
           browser: {
             userAgent: navigator.userAgent,
             hardwareConcurrency: navigator.hardwareConcurrency,
@@ -57,7 +58,7 @@
       window.__BENCH_DONE__ = true;
       sendLog("ONERROR: " + window.__BENCH_ERROR__);
     };
-    worker.postMessage({ runs });
+    worker.postMessage({ runs, mode });
   </script>
 </body>
 </html>
