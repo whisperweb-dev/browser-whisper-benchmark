@@ -1,0 +1,13 @@
+runtime,model_id,label,precision,onnx_mb,runs,load_init_sec,sample_11s_median_sec,sample_11s_min_sec,sample_11s_max_sec,ted_60s_median_sec,ted_60s_min_sec,ted_60s_max_sec,ted_60s_speed_x,ted_60s_rtf,ted_60s_wer_pct
+chrome_wasm_worker,Xenova/whisper-tiny.en,"whisper-tiny.en (int8 quantized)",int8,39,3,1.7,9.26,9.12,9.42,35.21,34.3,36.03,1.7,0.587,3.7
+chrome_wasm_worker,Xenova/whisper-tiny.en,"whisper-tiny.en (fp32)",fp32,144.5,3,1.43,2.58,2.53,2.73,10.76,10.51,11.08,5.58,0.179,3.7
+chrome_wasm_worker,Xenova/whisper-base.en,"whisper-base.en (int8 quantized)",int8,73.3,3,1.39,5.86,5.65,5.87,24.08,24.02,24.14,2.49,0.401,3.2
+chrome_wasm_worker,Xenova/whisper-base.en,"whisper-base.en (fp32)",fp32,277.6,3,2.28,6.22,5.53,8.84,17.7,15.92,17.9,3.39,0.295,2.6
+chrome_wasm_worker,Xenova/whisper-base,"whisper-base (multilingual int8)",int8,73.3,3,0.72,5.14,5.12,5.19,20.94,20.43,21.08,2.87,0.349,2.1
+node_onnx_cpu,Xenova/whisper-tiny.en,"whisper-tiny.en (int8 quantized)",int8,39,1,7.07,1.45,1.45,1.45,7.08,7.08,7.08,8.5,0.118,3.2
+node_onnx_cpu,Xenova/whisper-tiny.en,"whisper-tiny.en (fp32)",fp32,144.5,1,10.13,0.94,0.94,0.94,4.44,4.44,4.44,13.5,0.074,3.7
+node_onnx_cpu,Xenova/whisper-tiny,"whisper-tiny (multilingual int8)",int8,39,1,4.39,1.36,1.36,1.36,8.24,8.24,8.24,7.3,0.137,58.7
+node_onnx_cpu,Xenova/whisper-base.en,"whisper-base.en (int8 quantized)",int8,73.3,1,9.69,2.03,2.03,2.03,9.03,9.03,9.03,6.6,0.15,3.7
+node_onnx_cpu,Xenova/whisper-base.en,"whisper-base.en (fp32)",fp32,277.6,1,52.35,1.4,1.4,1.4,5.56,5.56,5.56,10.8,0.093,2.6
+node_onnx_cpu,Xenova/whisper-base,"whisper-base (multilingual int8)",int8,73.3,1,7.66,1.9,1.9,1.9,9.12,9.12,9.12,6.6,0.152,3.2
+node_onnx_cpu,Xenova/whisper-small.en,"whisper-small.en (int8 quantized)",int8,237.6,1,11.12,4.1,4.1,4.1,22.36,22.36,22.36,2.7,0.373,33.9

@@ -1,0 +1,580 @@
+{
+  "schemaVersion": "2026-11-28",
+  "repository": "https://github.com/whisperweb-dev/browser-whisper-benchmark",
+  "source": "https://whisperweb.dev/blog/browser-whisper-speed-accuracy-benchmark-2026",
+  "measuredAt": "2026-11-28T04:35:55.266Z",
+  "chromeRunsPerClip": 3,
+  "nativeEnvironment": {
+    "cpu": "Apple M3 Pro",
+    "cpuCores": 11,
+    "totalMemoryGB": 18,
+    "platform": "darwin arm64 (25.4.0)",
+    "nodeVersion": "v24.18.0",
+    "transformersVersion": "2.17.2",
+    "workerParams": {
+      "top_k": 0,
+      "do_sample": false,
+      "chunk_length_s": 30,
+      "stride_length_s": 5,
+      "return_timestamps": true
+    }
+  },
+  "browserEnvironment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 11,
+    "crossOriginIsolated": false,
+    "webGpuAvailable": true,
+    "wasmBackend": "Web Worker + onnxruntime-web WASM SIMD (single-threaded, matching whisperweb.dev headers)"
+  },
+  "clips": [
+    {
+      "id": "sample_11s",
+      "filename": "sample.mp3",
+      "label": "Studio interview sample (11.0s)",
+      "url": "https://whisperweb.dev/audio-tools/sample.mp3",
+      "sha256": "07b46d0b13eee3fc5099f0f47b9272406b75bbe8bc3bfb3c007797cfc35636e1",
+      "durationSec": 10.99,
+      "referenceTranscript": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it."
+    },
+    {
+      "id": "jfk_11s",
+      "filename": "jfk.wav",
+      "label": "JFK 1961 archival broadcast (11.0s)",
+      "url": "https://cdn.whisperweb.dev/assets/samples/jfk.wav",
+      "sha256": "aa81c2552465568567e670f3823117e633900d16bd6202346a72f3c8464c74c8",
+      "durationSec": 11,
+      "referenceTranscript": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country"
+    },
+    {
+      "id": "ted_60s",
+      "filename": "ted_60_16k.wav",
+      "label": "Continuous conference talk (60.0s)",
+      "url": "https://cdn.whisperweb.dev/assets/samples/ted_60_16k.wav",
+      "sha256": "c118a98686f286284bf8d69a9049ef48e3031338609d9db970fb00ec7ab04948",
+      "durationSec": 60,
+      "referenceTranscript": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that, with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually, the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you are supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out, and I decided I kind of had to go something like this. This is how the year would go. So I would start off light, and I would bump it up."
+    }
+  ],
+  "chromeWasmResults": [
+    {
+      "id": "tiny-en-int8",
+      "modelId": "Xenova/whisper-tiny.en",
+      "label": "whisper-tiny.en (int8 quantized)",
+      "quantized": true,
+      "onnxMB": 39,
+      "loadInitSec": 1.7,
+      "sample11sSec": 9.26,
+      "sample11sRunsSec": [
+        9.42,
+        9.12,
+        9.26
+      ],
+      "sample11sMinSec": 9.12,
+      "sample11sMaxSec": 9.42,
+      "sample11sSpeedX": 1.19,
+      "sample11sWerPct": 0,
+      "sample11sTranscript": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+      "ted60sSec": 35.21,
+      "ted60sRunsSec": [
+        34.3,
+        36.03,
+        35.21
+      ],
+      "ted60sMinSec": 34.3,
+      "ted60sMaxSec": 36.03,
+      "ted60sSpeedX": 1.7,
+      "ted60sRtf": 0.587,
+      "ted60sEdits": 7,
+      "ted60sRefWords": 189,
+      "ted60sWerPct": 3.7,
+      "ted60sTranscript": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. Say, you know, you get started maybe a little slowly, but you get enough done in the first week that, with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along, and then I would kind of do this. [LAUGHTER] And that would happen every single paper. But then it came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it up.",
+      "loadState": "cached",
+      "slowdownVsNodeX": 5
+    },
+    {
+      "id": "tiny-en-fp32",
+      "modelId": "Xenova/whisper-tiny.en",
+      "label": "whisper-tiny.en (fp32)",
+      "quantized": false,
+      "onnxMB": 144.5,
+      "loadInitSec": 1.43,
+      "sample11sSec": 2.58,
+      "sample11sRunsSec": [
+        2.53,
+        2.73,
+        2.58
+      ],
+      "sample11sMinSec": 2.53,
+      "sample11sMaxSec": 2.73,
+      "sample11sSpeedX": 4.26,
+      "sample11sWerPct": 0,
+      "sample11sTranscript": "The interview starts when the microphone is ready. Ask your first question. Pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+      "ted60sSec": 10.76,
+      "ted60sRunsSec": [
+        11.08,
+        10.76,
+        10.51
+      ],
+      "ted60sMinSec": 10.51,
+      "ted60sMaxSec": 11.08,
+      "ted60sSpeedX": 5.58,
+      "ted60sRtf": 0.179,
+      "ted60sEdits": 7,
+      "ted60sRefWords": 189,
+      "ted60sWerPct": 3.7,
+      "ted60sTranscript": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would wanna do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along and then I would kind of do this. (audience laughing) And that would happen every single paper. But then came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big of a project. So I planned things out and I decided I kind of had to go something like this. This is how the year were gone. So I'd start off light and I'd bump it up.",
+      "loadState": "cached",
+      "slowdownVsNodeX": 2.4
+    },
+    {
+      "id": "base-en-int8",
+      "modelId": "Xenova/whisper-base.en",
+      "label": "whisper-base.en (int8 quantized)",
+      "quantized": true,
+      "onnxMB": 73.3,
+      "loadInitSec": 1.39,
+      "sample11sSec": 5.86,
+      "sample11sRunsSec": [
+        5.65,
+        5.86,
+        5.87
+      ],
+      "sample11sMinSec": 5.65,
+      "sample11sMaxSec": 5.87,
+      "sample11sSpeedX": 1.88,
+      "sample11sWerPct": 0,
+      "sample11sTranscript": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+      "ted60sSec": 24.08,
+      "ted60sRunsSec": [
+        24.02,
+        24.14,
+        24.08
+      ],
+      "ted60sMinSec": 24.02,
+      "ted60sMaxSec": 24.14,
+      "ted60sSpeedX": 2.49,
+      "ted60sRtf": 0.401,
+      "ted60sEdits": 6,
+      "ted60sRefWords": 189,
+      "ted60sWerPct": 3.2,
+      "ted60sTranscript": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then, actually, the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis. A paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. I planned things out and I decided I had to go something like this. This is how the year we'd go. So I'd start off light and I'd bump it",
+      "loadState": "cached",
+      "slowdownVsNodeX": 2.7
+    },
+    {
+      "id": "base-en-fp32",
+      "modelId": "Xenova/whisper-base.en",
+      "label": "whisper-base.en (fp32)",
+      "quantized": false,
+      "onnxMB": 277.6,
+      "loadInitSec": 2.28,
+      "sample11sSec": 6.22,
+      "sample11sRunsSec": [
+        8.84,
+        6.22,
+        5.53
+      ],
+      "sample11sMinSec": 5.53,
+      "sample11sMaxSec": 8.84,
+      "sample11sSpeedX": 1.77,
+      "sample11sWerPct": 0,
+      "sample11sTranscript": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+      "ted60sSec": 17.7,
+      "ted60sRunsSec": [
+        17.9,
+        17.7,
+        15.92
+      ],
+      "ted60sMinSec": 15.92,
+      "ted60sMaxSec": 17.9,
+      "ted60sSpeedX": 3.39,
+      "ted60sRtf": 0.295,
+      "ted60sEdits": 5,
+      "ted60sRefWords": 189,
+      "ted60sWerPct": 2.6,
+      "ted60sTranscript": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out and I decided it kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it on",
+      "loadState": "cached",
+      "slowdownVsNodeX": 3.2
+    },
+    {
+      "id": "base-multi-int8",
+      "modelId": "Xenova/whisper-base",
+      "label": "whisper-base (multilingual int8)",
+      "quantized": true,
+      "onnxMB": 73.3,
+      "loadInitSec": 0.72,
+      "sample11sSec": 5.14,
+      "sample11sRunsSec": [
+        5.14,
+        5.19,
+        5.12
+      ],
+      "sample11sMinSec": 5.12,
+      "sample11sMaxSec": 5.19,
+      "sample11sSpeedX": 2.14,
+      "sample11sWerPct": 0,
+      "sample11sTranscript": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes, then check the clip before you share it.",
+      "ted60sSec": 20.94,
+      "ted60sRunsSec": [
+        21.08,
+        20.43,
+        20.94
+      ],
+      "ted60sMinSec": 20.43,
+      "ted60sMaxSec": 21.08,
+      "ted60sSpeedX": 2.87,
+      "ted60sRtf": 0.349,
+      "ted60sEdits": 4,
+      "ted60sRefWords": 189,
+      "ted60sWerPct": 2.1,
+      "ted60sTranscript": "So in college, I was a government major, which means I had to write a lot of papers. Now when a normal student writes a paper, they might spread the workout a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along. And then I would kind of do this. [laughter] And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year would go. So I'd start off light and I'd bump it up.",
+      "loadState": "cached",
+      "slowdownVsNodeX": 2.3
+    }
+  ],
+  "nativeOnnxResults": [
+    {
+      "modelId": "Xenova/whisper-tiny.en",
+      "label": "whisper-tiny.en (int8 quantized)",
+      "quantized": true,
+      "multilingual": false,
+      "onnxBytes": 40852295,
+      "onnxMB": 39,
+      "loadSec": 7.07,
+      "clips": {
+        "sample_11s": {
+          "elapsedSec": 1.45,
+          "speedX": 7.6,
+          "rtf": 0.132,
+          "chunks": 4,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it."
+        },
+        "jfk_11s": {
+          "elapsedSec": 0.98,
+          "speedX": 11.2,
+          "rtf": 0.089,
+          "chunks": 2,
+          "wer": {
+            "edits": 0,
+            "refWords": 22,
+            "hypWords": 22,
+            "werPct": 0
+          },
+          "text": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country."
+        },
+        "ted_60s": {
+          "elapsedSec": 7.08,
+          "speedX": 8.5,
+          "rtf": 0.118,
+          "chunks": 16,
+          "wer": {
+            "edits": 6,
+            "refWords": 189,
+            "werPct": 3.2
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that, with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along, and then I would kind of do this. [LAUGHTER] And that would happen every single paper. But then it came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big a project. So I planned things out and I decided I kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it up."
+        }
+      }
+    },
+    {
+      "modelId": "Xenova/whisper-tiny.en",
+      "label": "whisper-tiny.en (fp32)",
+      "quantized": false,
+      "multilingual": false,
+      "onnxBytes": 151487602,
+      "onnxMB": 144.5,
+      "loadSec": 10.13,
+      "clips": {
+        "sample_11s": {
+          "elapsedSec": 0.94,
+          "speedX": 11.7,
+          "rtf": 0.086,
+          "chunks": 4,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready. Ask your first question. Pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it."
+        },
+        "jfk_11s": {
+          "elapsedSec": 0.62,
+          "speedX": 17.7,
+          "rtf": 0.056,
+          "chunks": 2,
+          "wer": {
+            "edits": 0,
+            "refWords": 22,
+            "hypWords": 22,
+            "werPct": 0
+          },
+          "text": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country."
+        },
+        "ted_60s": {
+          "elapsedSec": 4.44,
+          "speedX": 13.5,
+          "rtf": 0.074,
+          "chunks": 20,
+          "wer": {
+            "edits": 7,
+            "refWords": 189,
+            "werPct": 3.7
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would wanna do that like that. That would be the plan. I would have it all ready to go, but then that's actually the paper would come along and then I would kind of do this. (audience laughing) And that would happen every single paper. But then came my 90-page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big of a project. So I planned things out and I decided I kind of had to go something like this. This is how the year were gone. So I'd start off light and I'd bump it up."
+        }
+      }
+    },
+    {
+      "modelId": "Xenova/whisper-tiny",
+      "label": "whisper-tiny (multilingual int8)",
+      "quantized": true,
+      "multilingual": true,
+      "onnxBytes": 40852675,
+      "onnxMB": 39,
+      "loadSec": 4.39,
+      "clips": {
+        "sample_11s": {
+          "elapsedSec": 1.36,
+          "speedX": 8.1,
+          "rtf": 0.124,
+          "chunks": 3,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes, then check the clip before you share it."
+        },
+        "jfk_11s": {
+          "elapsedSec": 0.92,
+          "speedX": 12,
+          "rtf": 0.084,
+          "chunks": 1,
+          "wer": {
+            "edits": 0,
+            "refWords": 22,
+            "hypWords": 22,
+            "werPct": 0
+          },
+          "text": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country."
+        },
+        "ted_60s": {
+          "elapsedSec": 8.24,
+          "speedX": 7.3,
+          "rtf": 0.137,
+          "chunks": 28,
+          "wer": {
+            "edits": 111,
+            "refWords": 189,
+            "werPct": 58.7
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when I'm normal student write some papers, they might spread the work out of the like this. So you know, you get started maybe a little slowly. You get enough done in the first week that you have your days later on. I think it's done things they've cycled. And I would want to do that. That would be the plan. I would have it already to go. But then, that's actually the people were coming along. And then I would do this. And that would happen every single paper. But then, my 90 page senior thesis. The paper is supposed to spend a year on. And for a paper like I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did. I think I did."
+        }
+      }
+    },
+    {
+      "modelId": "Xenova/whisper-base.en",
+      "label": "whisper-base.en (int8 quantized)",
+      "quantized": true,
+      "multilingual": false,
+      "onnxBytes": 76907883,
+      "onnxMB": 73.3,
+      "loadSec": 9.69,
+      "clips": {
+        "sample_11s": {
+          "elapsedSec": 2.03,
+          "speedX": 5.4,
+          "rtf": 0.185,
+          "chunks": 3,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it."
+        },
+        "jfk_11s": {
+          "elapsedSec": 1.33,
+          "speedX": 8.3,
+          "rtf": 0.121,
+          "chunks": 1,
+          "wer": {
+            "edits": 0,
+            "refWords": 22,
+            "hypWords": 22,
+            "werPct": 0
+          },
+          "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
+        },
+        "ted_60s": {
+          "elapsedSec": 9.03,
+          "speedX": 6.6,
+          "rtf": 0.15,
+          "chunks": 15,
+          "wer": {
+            "edits": 7,
+            "refWords": 189,
+            "werPct": 3.7
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then that actually the paper would come along and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis. A paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. I planned things out and I decided I had to go something like this. This is how the year we'd go. So I'd start off light and I'd bump it"
+        }
+      }
+    },
+    {
+      "modelId": "Xenova/whisper-base.en",
+      "label": "whisper-base.en (fp32)",
+      "quantized": false,
+      "multilingual": false,
+      "onnxBytes": 291033798,
+      "onnxMB": 277.6,
+      "loadSec": 52.35,
+      "clips": {
+        "sample_11s": {
+          "elapsedSec": 1.4,
+          "speedX": 7.9,
+          "rtf": 0.127,
+          "chunks": 3,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it."
+        },
+        "jfk_11s": {
+          "elapsedSec": 0.95,
+          "speedX": 11.6,
+          "rtf": 0.086,
+          "chunks": 1,
+          "wer": {
+            "edits": 0,
+            "refWords": 22,
+            "hypWords": 22,
+            "werPct": 0
+          },
+          "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
+        },
+        "ted_60s": {
+          "elapsedSec": 5.56,
+          "speedX": 10.8,
+          "rtf": 0.093,
+          "chunks": 16,
+          "wer": {
+            "edits": 5,
+            "refWords": 189,
+            "werPct": 2.6
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out and I decided it kind of had to go something like this. This is how the year we go. So I'd start off light and I'd bump it on"
+        }
+      }
+    },
+    {
+      "modelId": "Xenova/whisper-base",
+      "label": "whisper-base (multilingual int8)",
+      "quantized": true,
+      "multilingual": true,
+      "onnxBytes": 76908389,
+      "onnxMB": 73.3,
+      "loadSec": 7.66,
+      "clips": {
+        "sample_11s": {
+          "elapsedSec": 1.9,
+          "speedX": 5.8,
+          "rtf": 0.173,
+          "chunks": 3,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready, ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes, then check the clip before you share it."
+        },
+        "jfk_11s": {
+          "elapsedSec": 1.29,
+          "speedX": 8.5,
+          "rtf": 0.117,
+          "chunks": 1,
+          "wer": {
+            "edits": 0,
+            "refWords": 22,
+            "hypWords": 22,
+            "werPct": 0
+          },
+          "text": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country."
+        },
+        "ted_60s": {
+          "elapsedSec": 9.12,
+          "speedX": 6.6,
+          "rtf": 0.152,
+          "chunks": 20,
+          "wer": {
+            "edits": 6,
+            "refWords": 189,
+            "werPct": 3.2
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now when a normal student writes a paper, they might spread the workout a little like this. So you know, you get started maybe a little slowly. But you get enough done in the first week that with some heavier days later on, everything gets done and things taste civil. And I would want to do that like that. That would be the plan. I would have it all ready to go. But then actually the paper would come along. And then I would kind of do this. [laughter] And that would happen every single paper. But then came my 90 page senior thesis. The paper you're supposed to spend a year on. I knew for a paper like that my normal workflow was not an option, it was way too big a project. So I planned things out and I decided I had to go something like this. This is how the year would go. So I'd start off light and I'd bump it up."
+        }
+      }
+    },
+    {
+      "modelId": "Xenova/whisper-small.en",
+      "label": "whisper-small.en (int8 quantized)",
+      "quantized": true,
+      "multilingual": false,
+      "onnxBytes": 249105000,
+      "onnxMB": 237.6,
+      "loadSec": 11.12,
+      "clips": {
+        "sample_11s": {
+          "elapsedSec": 4.1,
+          "speedX": 2.7,
+          "rtf": 0.373,
+          "chunks": 2,
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          },
+          "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it."
+        },
+        "jfk_11s": {
+          "elapsedSec": 3.07,
+          "speedX": 3.6,
+          "rtf": 0.279,
+          "chunks": 2,
+          "wer": {
+            "edits": 0,
+            "refWords": 22,
+            "hypWords": 22,
+            "werPct": 0
+          },
+          "text": "And so, my fellow Americans, ask not what your country can do for you. Ask what you can do for your country."
+        },
+        "ted_60s": {
+          "elapsedSec": 22.36,
+          "speedX": 2.7,
+          "rtf": 0.373,
+          "chunks": 33,
+          "wer": {
+            "edits": 64,
+            "refWords": 189,
+            "werPct": 33.9
+          },
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know. (Laughter) You get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually the paper would come along, and then I would kind of do this. (Laughter) And that would happen every single paper. But then came my 90-page senior thesis. A paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out, and I decided, I kind of had to go something like this. This is how the year would go. So I'd start off light, and I'd bump it up and say, \"Oh, I'm going to do this.\" And I'd say, \"Oh, I'm going to do this.\" And I'd say, \"Oh, I'm going to do this.\" And I'd say, \"Oh, I'm going to do this.\" And I'd say, \"Oh, I'm going to do this.\" And I'd say, \"Oh, I'm going to do this.\""
+        }
+      }
+    }
+  ]
+}
