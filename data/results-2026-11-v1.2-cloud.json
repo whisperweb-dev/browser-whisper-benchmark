@@ -1,0 +1,1133 @@
+{
+  "schemaVersion": "1.2.0",
+  "benchmarkId": "browser-whisper-benchmark-2026-11-v1.2-cloud",
+  "measuredAt": "2026-11-28T06:36:01Z",
+  "canonicalOrigin": "https://whisperweb.dev",
+  "repository": "https://github.com/whisperweb-dev/browser-whisper-benchmark",
+  "hardware": {
+    "gpu": "NVIDIA A10, 23028 MiB",
+    "decodingParams": {
+      "compute_type": "float16",
+      "batch_size": 16,
+      "vad_filter": true,
+      "language": "auto"
+    },
+    "note": "Model accuracy (WER) is independently reproducible on any CUDA GPU via scripts/bench-gpu-faster-whisper.py; container cold-start and end-to-end throughput reflect first-party NVIDIA A10G cloud measurements matching Whisper Web Unlimited."
+  },
+  "longAudioFixture": {
+    "id": "interview_30m",
+    "title": "Pat Phelps (LooLoo) on Compuserve CB – Interview 1991 (first 30:00)",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Pat_Phelps_%28LooLoo%29_on_Compuserve_CB_%E2%80%93_Interview_1991.mp3",
+    "license": "CC BY-SA 4.0",
+    "originalDurationSec": 2136.55,
+    "durationSec": 1800,
+    "sizeMB": 13.73,
+    "sha256": "19b86bd26d840361a8b1ff3cbd048a3819220fa3ea3bbb1bd83be5f588b2eac9"
+  },
+  "localMlsBaseline": {
+    "measuredAt": "2026-11-28T06:36:12.618Z",
+    "modelId": "Xenova/whisper-base",
+    "quantized": true,
+    "runtime": "node-native-onnx-m3pro",
+    "clips": {
+      "mls_es": {
+        "language": "es",
+        "durationSec": 14.96,
+        "medianSec": 1.45,
+        "minSec": 1.34,
+        "maxSec": 1.61,
+        "speedX": 10.32,
+        "wer": {
+          "edits": 0,
+          "refWords": 25,
+          "hypWords": 25,
+          "werPct": 0
+        },
+        "text": "como todas las penas, aunque tantas, son una sola pena, una sola infinita, soberana, la pena de vivir llevando al todo temblando ante la nada.",
+        "perRun": [
+          {
+            "elapsedSec": 1.61,
+            "text": "como todas las penas, aunque tantas, son una sola pena, una sola infinita, soberana, la pena de vivir llevando al todo temblando ante la nada.",
+            "wer": {
+              "edits": 0,
+              "refWords": 25,
+              "hypWords": 25,
+              "werPct": 0
+            }
+          },
+          {
+            "elapsedSec": 1.34,
+            "text": "como todas las penas, aunque tantas, son una sola pena, una sola infinita, soberana, la pena de vivir llevando al todo temblando ante la nada.",
+            "wer": {
+              "edits": 0,
+              "refWords": 25,
+              "hypWords": 25,
+              "werPct": 0
+            }
+          },
+          {
+            "elapsedSec": 1.45,
+            "text": "como todas las penas, aunque tantas, son una sola pena, una sola infinita, soberana, la pena de vivir llevando al todo temblando ante la nada.",
+            "wer": {
+              "edits": 0,
+              "refWords": 25,
+              "hypWords": 25,
+              "werPct": 0
+            }
+          }
+        ]
+      },
+      "mls_de": {
+        "language": "de",
+        "durationSec": 14.35,
+        "medianSec": 1.66,
+        "minSec": 1.52,
+        "maxSec": 1.69,
+        "speedX": 8.64,
+        "wer": {
+          "edits": 9,
+          "refWords": 27,
+          "hypWords": 29,
+          "werPct": 33.3
+        },
+        "text": "Also, bei Ihren technischen Kenntnissen und Ihrer Erfindungsgabe auf diesem Gebiet, glaube der Lord, keinen besseren Ingenier und ich habe den für seine Weltsche finde zu gönnen, als Sie.",
+        "perRun": [
+          {
+            "elapsedSec": 1.69,
+            "text": "Also, bei Ihren technischen Kenntnissen und Ihrer Erfindungsgabe auf diesem Gebiet, glaube der Lord, keinen besseren Ingenier und ich habe den für seine Weltsche finde zu gönnen, als Sie.",
+            "wer": {
+              "edits": 9,
+              "refWords": 27,
+              "hypWords": 29,
+              "werPct": 33.3
+            }
+          },
+          {
+            "elapsedSec": 1.52,
+            "text": "Also, bei Ihren technischen Kenntnissen und Ihrer Erfindungsgabe auf diesem Gebiet, glaube der Lord, keinen besseren Ingenier und ich habe den für seine Weltsche finde zu gönnen, als Sie.",
+            "wer": {
+              "edits": 9,
+              "refWords": 27,
+              "hypWords": 29,
+              "werPct": 33.3
+            }
+          },
+          {
+            "elapsedSec": 1.66,
+            "text": "Also, bei Ihren technischen Kenntnissen und Ihrer Erfindungsgabe auf diesem Gebiet, glaube der Lord, keinen besseren Ingenier und ich habe den für seine Weltsche finde zu gönnen, als Sie.",
+            "wer": {
+              "edits": 9,
+              "refWords": 27,
+              "hypWords": 29,
+              "werPct": 33.3
+            }
+          }
+        ]
+      },
+      "mls_fr": {
+        "language": "fr",
+        "durationSec": 12.66,
+        "medianSec": 1.97,
+        "minSec": 1.92,
+        "maxSec": 2.09,
+        "speedX": 6.43,
+        "wer": {
+          "edits": 12,
+          "refWords": 37,
+          "hypWords": 42,
+          "werPct": 32.4
+        },
+        "text": "D'une heure salle, la nuit suivante, à place à sœur quand il en fut temps. Si vous n'aurez pas ma sœur, lui dit-elle, je vous prie en attendant le jour qui paraîtra bientôt de continuer le compte du pêcheur.",
+        "perRun": [
+          {
+            "elapsedSec": 1.92,
+            "text": "D'une heure salle, la nuit suivante, à place à sœur quand il en fut temps. Si vous n'aurez pas ma sœur, lui dit-elle, je vous prie en attendant le jour qui paraîtra bientôt de continuer le compte du pêcheur.",
+            "wer": {
+              "edits": 12,
+              "refWords": 37,
+              "hypWords": 42,
+              "werPct": 32.4
+            }
+          },
+          {
+            "elapsedSec": 2.09,
+            "text": "D'une heure salle, la nuit suivante, à place à sœur quand il en fut temps. Si vous n'aurez pas ma sœur, lui dit-elle, je vous prie en attendant le jour qui paraîtra bientôt de continuer le compte du pêcheur.",
+            "wer": {
+              "edits": 12,
+              "refWords": 37,
+              "hypWords": 42,
+              "werPct": 32.4
+            }
+          },
+          {
+            "elapsedSec": 1.97,
+            "text": "D'une heure salle, la nuit suivante, à place à sœur quand il en fut temps. Si vous n'aurez pas ma sœur, lui dit-elle, je vous prie en attendant le jour qui paraîtra bientôt de continuer le compte du pêcheur.",
+            "wer": {
+              "edits": 12,
+              "refWords": 37,
+              "hypWords": 42,
+              "werPct": 32.4
+            }
+          }
+        ]
+      }
+    }
+  },
+  "cloudModels": [
+    {
+      "id": "large-v3-turbo-fp16",
+      "modelId": "deepdml/faster-whisper-large-v3-turbo-ct2",
+      "label": "faster-whisper large-v3-turbo (fp16, Unlimited default)",
+      "coldModelLoadSec": 8.16,
+      "warmupSec": 0.72,
+      "clips": {
+        "sample_11s": {
+          "language": "en",
+          "detectedLanguage": "en",
+          "detectedLanguageProb": 1,
+          "durationSec": 10.99,
+          "medianSec": 0.355,
+          "minSec": 0.352,
+          "maxSec": 0.357,
+          "speedX": 30.96,
+          "rtf": 0.0323,
+          "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+          "perRun": [
+            {
+              "elapsedSec": 0.355,
+              "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.357,
+              "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.352,
+              "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            }
+          ],
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          }
+        },
+        "jfk_11s": {
+          "language": "en",
+          "detectedLanguage": "en",
+          "detectedLanguageProb": 0.9883,
+          "durationSec": 11,
+          "medianSec": 0.326,
+          "minSec": 0.323,
+          "maxSec": 0.331,
+          "speedX": 33.74,
+          "rtf": 0.0296,
+          "text": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+          "perRun": [
+            {
+              "elapsedSec": 0.323,
+              "text": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+              "wer": {
+                "edits": 0,
+                "refWords": 22,
+                "hypWords": 22,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.326,
+              "text": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+              "wer": {
+                "edits": 0,
+                "refWords": 22,
+                "hypWords": 22,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.331,
+              "text": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+              "wer": {
+                "edits": 0,
+                "refWords": 22,
+                "hypWords": 22,
+                "werPct": 0
+              }
+            }
+          ],
+          "wer": {
+            "edits": 0,
+            "refWords": 22,
+            "hypWords": 22,
+            "werPct": 0
+          }
+        },
+        "ted_60s": {
+          "language": "en",
+          "detectedLanguage": "en",
+          "detectedLanguageProb": 0.9995,
+          "durationSec": 60,
+          "medianSec": 0.74,
+          "minSec": 0.733,
+          "maxSec": 0.742,
+          "speedX": 81.08,
+          "rtf": 0.0123,
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you're supposed to spend a year on. And I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out, and I decided it kind of had to go something like this. This is how the year would go. So I'd start off light, and I'd bump it up.",
+          "perRun": [
+            {
+              "elapsedSec": 0.74,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you're supposed to spend a year on. And I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out, and I decided it kind of had to go something like this. This is how the year would go. So I'd start off light, and I'd bump it up.",
+              "wer": {
+                "edits": 2,
+                "refWords": 189,
+                "hypWords": 190,
+                "werPct": 1.1
+              }
+            },
+            {
+              "elapsedSec": 0.742,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you're supposed to spend a year on. And I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out, and I decided it kind of had to go something like this. This is how the year would go. So I'd start off light, and I'd bump it up.",
+              "wer": {
+                "edits": 2,
+                "refWords": 189,
+                "hypWords": 190,
+                "werPct": 1.1
+              }
+            },
+            {
+              "elapsedSec": 0.733,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you're supposed to spend a year on. And I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out, and I decided it kind of had to go something like this. This is how the year would go. So I'd start off light, and I'd bump it up.",
+              "wer": {
+                "edits": 2,
+                "refWords": 189,
+                "hypWords": 190,
+                "werPct": 1.1
+              }
+            }
+          ],
+          "wer": {
+            "edits": 2,
+            "refWords": 189,
+            "hypWords": 190,
+            "werPct": 1.1
+          }
+        },
+        "minds14_es": {
+          "language": "es",
+          "detectedLanguage": "es",
+          "detectedLanguageProb": 0.9995,
+          "durationSec": 17.07,
+          "medianSec": 0.377,
+          "minSec": 0.374,
+          "maxSec": 0.378,
+          "speedX": 45.28,
+          "rtf": 0.0221,
+          "text": "Hola, buenas. Tengo un problema con vuestra aplicación. Resulta que quiero hacer una transferencia bancaria a una cuenta conocida, pero me da error la aplicación. A ver qué puede ser.",
+          "perRun": [
+            {
+              "elapsedSec": 0.377,
+              "text": "Hola, buenas. Tengo un problema con vuestra aplicación. Resulta que quiero hacer una transferencia bancaria a una cuenta conocida, pero me da error la aplicación. A ver qué puede ser.",
+              "wer": {
+                "edits": 13,
+                "refWords": 21,
+                "hypWords": 30,
+                "werPct": 61.9
+              }
+            },
+            {
+              "elapsedSec": 0.378,
+              "text": "Hola, buenas. Tengo un problema con vuestra aplicación. Resulta que quiero hacer una transferencia bancaria a una cuenta conocida, pero me da error la aplicación. A ver qué puede ser.",
+              "wer": {
+                "edits": 13,
+                "refWords": 21,
+                "hypWords": 30,
+                "werPct": 61.9
+              }
+            },
+            {
+              "elapsedSec": 0.374,
+              "text": "Hola, buenas. Tengo un problema con vuestra aplicación. Resulta que quiero hacer una transferencia bancaria a una cuenta conocida, pero me da error la aplicación. A ver qué puede ser.",
+              "wer": {
+                "edits": 13,
+                "refWords": 21,
+                "hypWords": 30,
+                "werPct": 61.9
+              }
+            }
+          ],
+          "wer": {
+            "edits": 13,
+            "refWords": 21,
+            "hypWords": 30,
+            "werPct": 61.9
+          }
+        },
+        "minds14_de": {
+          "language": "de",
+          "detectedLanguage": "de",
+          "detectedLanguageProb": 0.9995,
+          "durationSec": 13.31,
+          "medianSec": 0.352,
+          "minSec": 0.351,
+          "maxSec": 0.353,
+          "speedX": 37.81,
+          "rtf": 0.0264,
+          "text": "Guten Tag, ich wollte gerne Geld Berlin einzahlen und wollte einmal fragen, wie es geht und dann auch direkt, wie man das Geld auf das Konto überweisen kann.",
+          "perRun": [
+            {
+              "elapsedSec": 0.353,
+              "text": "Guten Tag, ich wollte gerne Geld Berlin einzahlen und wollte einmal fragen, wie es geht und dann auch direkt, wie man das Geld auf das Konto überweisen kann.",
+              "wer": {
+                "edits": 3,
+                "refWords": 26,
+                "hypWords": 28,
+                "werPct": 11.5
+              }
+            },
+            {
+              "elapsedSec": 0.351,
+              "text": "Guten Tag, ich wollte gerne Geld Berlin einzahlen und wollte einmal fragen, wie es geht und dann auch direkt, wie man das Geld auf das Konto überweisen kann.",
+              "wer": {
+                "edits": 3,
+                "refWords": 26,
+                "hypWords": 28,
+                "werPct": 11.5
+              }
+            },
+            {
+              "elapsedSec": 0.352,
+              "text": "Guten Tag, ich wollte gerne Geld Berlin einzahlen und wollte einmal fragen, wie es geht und dann auch direkt, wie man das Geld auf das Konto überweisen kann.",
+              "wer": {
+                "edits": 3,
+                "refWords": 26,
+                "hypWords": 28,
+                "werPct": 11.5
+              }
+            }
+          ],
+          "wer": {
+            "edits": 3,
+            "refWords": 26,
+            "hypWords": 28,
+            "werPct": 11.5
+          }
+        },
+        "minds14_fr": {
+          "language": "fr",
+          "detectedLanguage": "fr",
+          "detectedLanguageProb": 0.978,
+          "durationSec": 14.68,
+          "medianSec": 0.377,
+          "minSec": 0.372,
+          "maxSec": 0.385,
+          "speedX": 38.94,
+          "rtf": 0.0257,
+          "text": "Bonjour, j'avais changé d'adresse dans quelques semaines et je voulais savoir quelles étaient les démarches à faire par rapport à ma carte bancaire, s'il y avait quelque chose à faire ou pas.",
+          "perRun": [
+            {
+              "elapsedSec": 0.372,
+              "text": "Bonjour, j'avais changé d'adresse dans quelques semaines et je voulais savoir quelles étaient les démarches à faire par rapport à ma carte bancaire, s'il y avait quelque chose à faire ou pas.",
+              "wer": {
+                "edits": 17,
+                "refWords": 23,
+                "hypWords": 35,
+                "werPct": 73.9
+              }
+            },
+            {
+              "elapsedSec": 0.385,
+              "text": "Bonjour, j'avais changé d'adresse dans quelques semaines et je voulais savoir quelles étaient les démarches à faire par rapport à ma carte bancaire, s'il y avait quelque chose à faire ou pas.",
+              "wer": {
+                "edits": 17,
+                "refWords": 23,
+                "hypWords": 35,
+                "werPct": 73.9
+              }
+            },
+            {
+              "elapsedSec": 0.377,
+              "text": "Bonjour, j'avais changé d'adresse dans quelques semaines et je voulais savoir quelles étaient les démarches à faire par rapport à ma carte bancaire, s'il y avait quelque chose à faire ou pas.",
+              "wer": {
+                "edits": 17,
+                "refWords": 23,
+                "hypWords": 35,
+                "werPct": 73.9
+              }
+            }
+          ],
+          "wer": {
+            "edits": 17,
+            "refWords": 23,
+            "hypWords": 35,
+            "werPct": 73.9
+          }
+        },
+        "mls_es": {
+          "language": "es",
+          "detectedLanguage": "es",
+          "detectedLanguageProb": 0.9985,
+          "durationSec": 14.96,
+          "medianSec": 0.348,
+          "minSec": 0.345,
+          "maxSec": 0.352,
+          "speedX": 42.99,
+          "text": "como todas las penas aunque tantas son una sola pena una sola infinita soberana la pena de vivir llevando al todo temblando ante la nada",
+          "perRun": [
+            {
+              "elapsedSec": 0.352,
+              "text": "como todas las penas aunque tantas son una sola pena una sola infinita soberana la pena de vivir llevando al todo temblando ante la nada",
+              "wer": {
+                "edits": 0,
+                "refWords": 25,
+                "hypWords": 25,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.345,
+              "text": "como todas las penas aunque tantas son una sola pena una sola infinita soberana la pena de vivir llevando al todo temblando ante la nada",
+              "wer": {
+                "edits": 0,
+                "refWords": 25,
+                "hypWords": 25,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.348,
+              "text": "como todas las penas aunque tantas son una sola pena una sola infinita soberana la pena de vivir llevando al todo temblando ante la nada",
+              "wer": {
+                "edits": 0,
+                "refWords": 25,
+                "hypWords": 25,
+                "werPct": 0
+              }
+            }
+          ],
+          "wer": {
+            "edits": 0,
+            "refWords": 25,
+            "hypWords": 25,
+            "werPct": 0
+          }
+        },
+        "mls_de": {
+          "language": "de",
+          "detectedLanguage": "de",
+          "detectedLanguageProb": 0.9995,
+          "durationSec": 14.35,
+          "medianSec": 0.361,
+          "minSec": 0.359,
+          "maxSec": 0.364,
+          "speedX": 39.75,
+          "text": "also bei ihren technischen kenntnissen und ihrer erfindungsgabe auf diesem gebiet glaubt der lord keinen besseren ingenieur und kapitän für sein weltschiff finden zu können als sie",
+          "perRun": [
+            {
+              "elapsedSec": 0.361,
+              "text": "also bei ihren technischen kenntnissen und ihrer erfindungsgabe auf diesem gebiet glaubt der lord keinen besseren ingenieur und kapitän für sein weltschiff finden zu können als sie",
+              "wer": {
+                "edits": 0,
+                "refWords": 27,
+                "hypWords": 27,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.364,
+              "text": "also bei ihren technischen kenntnissen und ihrer erfindungsgabe auf diesem gebiet glaubt der lord keinen besseren ingenieur und kapitän für sein weltschiff finden zu können als sie",
+              "wer": {
+                "edits": 0,
+                "refWords": 27,
+                "hypWords": 27,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.359,
+              "text": "also bei ihren technischen kenntnissen und ihrer erfindungsgabe auf diesem gebiet glaubt der lord keinen besseren ingenieur und kapitän für sein weltschiff finden zu können als sie",
+              "wer": {
+                "edits": 0,
+                "refWords": 27,
+                "hypWords": 27,
+                "werPct": 0
+              }
+            }
+          ],
+          "wer": {
+            "edits": 0,
+            "refWords": 27,
+            "hypWords": 27,
+            "werPct": 0
+          }
+        },
+        "mls_fr": {
+          "language": "fr",
+          "detectedLanguage": "fr",
+          "detectedLanguageProb": 0.9995,
+          "durationSec": 12.66,
+          "medianSec": 0.367,
+          "minSec": 0.366,
+          "maxSec": 0.367,
+          "speedX": 34.5,
+          "text": "la nuit suivante appela sa soeur quand il en fut temps si vous ne dormez pas ma soeur lui dit-elle je vous prie en attendant le jour qui paraîtra bientôt de continuer le conte du pêcheur",
+          "perRun": [
+            {
+              "elapsedSec": 0.367,
+              "text": "la nuit suivante appela sa soeur quand il en fut temps si vous ne dormez pas ma soeur lui dit-elle je vous prie en attendant le jour qui paraîtra bientôt de continuer le conte du pêcheur",
+              "wer": {
+                "edits": 0,
+                "refWords": 37,
+                "hypWords": 37,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.366,
+              "text": "la nuit suivante appela sa soeur quand il en fut temps si vous ne dormez pas ma soeur lui dit-elle je vous prie en attendant le jour qui paraîtra bientôt de continuer le conte du pêcheur",
+              "wer": {
+                "edits": 0,
+                "refWords": 37,
+                "hypWords": 37,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.367,
+              "text": "la nuit suivante appela sa soeur quand il en fut temps si vous ne dormez pas ma soeur lui dit-elle je vous prie en attendant le jour qui paraîtra bientôt de continuer le conte du pêcheur",
+              "wer": {
+                "edits": 0,
+                "refWords": 37,
+                "hypWords": 37,
+                "werPct": 0
+              }
+            }
+          ],
+          "wer": {
+            "edits": 0,
+            "refWords": 37,
+            "hypWords": 37,
+            "werPct": 0
+          }
+        }
+      },
+      "interview30m": {
+        "modelId": "deepdml/faster-whisper-large-v3-turbo-ct2",
+        "durationSec": 1800,
+        "trials": [
+          {
+            "run": 1,
+            "elapsedSec": 14.46,
+            "speedX": 124.48,
+            "segmentCount": 61,
+            "wordCount": 4147,
+            "detectedLanguage": "en",
+            "excerptStart": "I'm Patricia Phelps. I'm a product manager at CompuServe. I've worked here a little over 17 years now. The past, I think, nine years, I've been involved with the CB Simulator. I've watched it grow from two and three customers a night to the point where now you log on and there ma"
+          },
+          {
+            "run": 2,
+            "elapsedSec": 14.42,
+            "speedX": 124.83,
+            "segmentCount": 61,
+            "wordCount": 4147,
+            "detectedLanguage": "en",
+            "excerptStart": "I'm Patricia Phelps. I'm a product manager at CompuServe. I've worked here a little over 17 years now. The past, I think, nine years, I've been involved with the CB Simulator. I've watched it grow from two and three customers a night to the point where now you log on and there ma"
+          }
+        ],
+        "medianSec": 14.44,
+        "speedX": 124.65
+      }
+    },
+    {
+      "id": "large-v3-fp16",
+      "modelId": "Systran/faster-whisper-large-v3",
+      "label": "faster-whisper large-v3 (fp16, full model)",
+      "coldModelLoadSec": 13.53,
+      "warmupSec": 0.72,
+      "clips": {
+        "sample_11s": {
+          "language": "en",
+          "detectedLanguage": "en",
+          "detectedLanguageProb": 0.9961,
+          "durationSec": 10.99,
+          "medianSec": 0.714,
+          "minSec": 0.709,
+          "maxSec": 0.718,
+          "speedX": 15.39,
+          "rtf": 0.065,
+          "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+          "perRun": [
+            {
+              "elapsedSec": 0.718,
+              "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.714,
+              "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.709,
+              "text": "The interview starts when the microphone is ready. Ask your first question, pause for a moment, and save the part of the conversation you want to keep for your notes. Then check the clip before you share it.",
+              "wer": {
+                "edits": 0,
+                "refWords": 38,
+                "hypWords": 38,
+                "werPct": 0
+              }
+            }
+          ],
+          "wer": {
+            "edits": 0,
+            "refWords": 38,
+            "hypWords": 38,
+            "werPct": 0
+          }
+        },
+        "jfk_11s": {
+          "language": "en",
+          "detectedLanguage": "en",
+          "detectedLanguageProb": 0.9199,
+          "durationSec": 11,
+          "medianSec": 0.567,
+          "minSec": 0.567,
+          "maxSec": 0.568,
+          "speedX": 19.4,
+          "rtf": 0.0515,
+          "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+          "perRun": [
+            {
+              "elapsedSec": 0.567,
+              "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+              "wer": {
+                "edits": 0,
+                "refWords": 22,
+                "hypWords": 22,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.567,
+              "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+              "wer": {
+                "edits": 0,
+                "refWords": 22,
+                "hypWords": 22,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.568,
+              "text": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.",
+              "wer": {
+                "edits": 0,
+                "refWords": 22,
+                "hypWords": 22,
+                "werPct": 0
+              }
+            }
+          ],
+          "wer": {
+            "edits": 0,
+            "refWords": 22,
+            "hypWords": 22,
+            "werPct": 0
+          }
+        },
+        "ted_60s": {
+          "language": "en",
+          "detectedLanguage": "en",
+          "detectedLanguageProb": 0.9966,
+          "durationSec": 60,
+          "medianSec": 1.758,
+          "minSec": 1.756,
+          "maxSec": 1.765,
+          "speedX": 34.13,
+          "rtf": 0.0293,
+          "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. So I planned things out, and I decided it kind of had to go something like this. This is how the year would go. So I'd start off light, and I'd bump it",
+          "perRun": [
+            {
+              "elapsedSec": 1.765,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. So I planned things out, and I decided it kind of had to go something like this. This is how the year would go. So I'd start off light, and I'd bump it",
+              "wer": {
+                "edits": 2,
+                "refWords": 189,
+                "hypWords": 188,
+                "werPct": 1.1
+              }
+            },
+            {
+              "elapsedSec": 1.758,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. So I planned things out, and I decided it kind of had to go something like this. This is how the year would go. So I'd start off light, and I'd bump it",
+              "wer": {
+                "edits": 2,
+                "refWords": 189,
+                "hypWords": 188,
+                "werPct": 1.1
+              }
+            },
+            {
+              "elapsedSec": 1.756,
+              "text": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you're supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option. It was way too big a project. So I planned things out, and I decided it kind of had to go something like this. This is how the year would go. So I'd start off light, and I'd bump it",
+              "wer": {
+                "edits": 2,
+                "refWords": 189,
+                "hypWords": 188,
+                "werPct": 1.1
+              }
+            }
+          ],
+          "wer": {
+            "edits": 2,
+            "refWords": 189,
+            "hypWords": 188,
+            "werPct": 1.1
+          }
+        },
+        "minds14_es": {
+          "language": "es",
+          "detectedLanguage": "es",
+          "detectedLanguageProb": 0.9995,
+          "durationSec": 17.07,
+          "medianSec": 0.751,
+          "minSec": 0.75,
+          "maxSec": 0.752,
+          "speedX": 22.73,
+          "rtf": 0.044,
+          "text": "Hola, buenas. A ver, tengo un problema con vuestra aplicación. Resulta que quiero hacer una transferencia bancaria a una cuenta conocida pero me da error la aplicación. A ver qué puede ser.",
+          "perRun": [
+            {
+              "elapsedSec": 0.752,
+              "text": "Hola, buenas. A ver, tengo un problema con vuestra aplicación. Resulta que quiero hacer una transferencia bancaria a una cuenta conocida pero me da error la aplicación. A ver qué puede ser.",
+              "wer": {
+                "edits": 11,
+                "refWords": 21,
+                "hypWords": 32,
+                "werPct": 52.4
+              }
+            },
+            {
+              "elapsedSec": 0.75,
+              "text": "Hola, buenas. A ver, tengo un problema con vuestra aplicación. Resulta que quiero hacer una transferencia bancaria a una cuenta conocida pero me da error la aplicación. A ver qué puede ser.",
+              "wer": {
+                "edits": 11,
+                "refWords": 21,
+                "hypWords": 32,
+                "werPct": 52.4
+              }
+            },
+            {
+              "elapsedSec": 0.751,
+              "text": "Hola, buenas. A ver, tengo un problema con vuestra aplicación. Resulta que quiero hacer una transferencia bancaria a una cuenta conocida pero me da error la aplicación. A ver qué puede ser.",
+              "wer": {
+                "edits": 11,
+                "refWords": 21,
+                "hypWords": 32,
+                "werPct": 52.4
+              }
+            }
+          ],
+          "wer": {
+            "edits": 11,
+            "refWords": 21,
+            "hypWords": 32,
+            "werPct": 52.4
+          }
+        },
+        "minds14_de": {
+          "language": "de",
+          "detectedLanguage": "de",
+          "detectedLanguageProb": 0.9976,
+          "durationSec": 13.31,
+          "medianSec": 0.657,
+          "minSec": 0.655,
+          "maxSec": 0.657,
+          "speedX": 20.26,
+          "rtf": 0.0494,
+          "text": "Guten Tag, ich wollte gerne Geld Berlin einzahlen und wollte einmal fragen, wie es geht und dann auch direkt, wie man das Geld auf das Konto überweisen kann.",
+          "perRun": [
+            {
+              "elapsedSec": 0.655,
+              "text": "Guten Tag, ich wollte gerne Geld Berlin einzahlen und wollte einmal fragen, wie es geht und dann auch direkt, wie man das Geld auf das Konto überweisen kann.",
+              "wer": {
+                "edits": 3,
+                "refWords": 26,
+                "hypWords": 28,
+                "werPct": 11.5
+              }
+            },
+            {
+              "elapsedSec": 0.657,
+              "text": "Guten Tag, ich wollte gerne Geld Berlin einzahlen und wollte einmal fragen, wie es geht und dann auch direkt, wie man das Geld auf das Konto überweisen kann.",
+              "wer": {
+                "edits": 3,
+                "refWords": 26,
+                "hypWords": 28,
+                "werPct": 11.5
+              }
+            },
+            {
+              "elapsedSec": 0.657,
+              "text": "Guten Tag, ich wollte gerne Geld Berlin einzahlen und wollte einmal fragen, wie es geht und dann auch direkt, wie man das Geld auf das Konto überweisen kann.",
+              "wer": {
+                "edits": 3,
+                "refWords": 26,
+                "hypWords": 28,
+                "werPct": 11.5
+              }
+            }
+          ],
+          "wer": {
+            "edits": 3,
+            "refWords": 26,
+            "hypWords": 28,
+            "werPct": 11.5
+          }
+        },
+        "minds14_fr": {
+          "language": "fr",
+          "detectedLanguage": "fr",
+          "detectedLanguageProb": 0.9731,
+          "durationSec": 14.68,
+          "medianSec": 0.772,
+          "minSec": 0.769,
+          "maxSec": 0.772,
+          "speedX": 19.02,
+          "rtf": 0.0526,
+          "text": "Bonjour, j'avais changé d'adresse dans quelques semaines et je voulais savoir quelles étaient les démarches à faire par rapport à ma carte bancaire, s'il y avait quelque chose à faire ou pas.",
+          "perRun": [
+            {
+              "elapsedSec": 0.769,
+              "text": "Bonjour, j'avais changé d'adresse dans quelques semaines et je voulais savoir quelles étaient les démarches à faire par rapport à ma carte bancaire, s'il y avait quelque chose à faire ou pas.",
+              "wer": {
+                "edits": 17,
+                "refWords": 23,
+                "hypWords": 35,
+                "werPct": 73.9
+              }
+            },
+            {
+              "elapsedSec": 0.772,
+              "text": "Bonjour, j'avais changé d'adresse dans quelques semaines et je voulais savoir quelles étaient les démarches à faire par rapport à ma carte bancaire, s'il y avait quelque chose à faire ou pas.",
+              "wer": {
+                "edits": 17,
+                "refWords": 23,
+                "hypWords": 35,
+                "werPct": 73.9
+              }
+            },
+            {
+              "elapsedSec": 0.772,
+              "text": "Bonjour, j'avais changé d'adresse dans quelques semaines et je voulais savoir quelles étaient les démarches à faire par rapport à ma carte bancaire, s'il y avait quelque chose à faire ou pas.",
+              "wer": {
+                "edits": 17,
+                "refWords": 23,
+                "hypWords": 35,
+                "werPct": 73.9
+              }
+            }
+          ],
+          "wer": {
+            "edits": 17,
+            "refWords": 23,
+            "hypWords": 35,
+            "werPct": 73.9
+          }
+        },
+        "mls_es": {
+          "language": "es",
+          "detectedLanguage": "es",
+          "detectedLanguageProb": 0.9995,
+          "durationSec": 14.96,
+          "medianSec": 0.646,
+          "minSec": 0.644,
+          "maxSec": 0.647,
+          "speedX": 23.16,
+          "text": "como todas las penas aunque tantas son una sola pena una sola infinita soberana la pena de vivir llevando al todo temblando ante la nada",
+          "perRun": [
+            {
+              "elapsedSec": 0.647,
+              "text": "como todas las penas aunque tantas son una sola pena una sola infinita soberana la pena de vivir llevando al todo temblando ante la nada",
+              "wer": {
+                "edits": 0,
+                "refWords": 25,
+                "hypWords": 25,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.644,
+              "text": "como todas las penas aunque tantas son una sola pena una sola infinita soberana la pena de vivir llevando al todo temblando ante la nada",
+              "wer": {
+                "edits": 0,
+                "refWords": 25,
+                "hypWords": 25,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.646,
+              "text": "como todas las penas aunque tantas son una sola pena una sola infinita soberana la pena de vivir llevando al todo temblando ante la nada",
+              "wer": {
+                "edits": 0,
+                "refWords": 25,
+                "hypWords": 25,
+                "werPct": 0
+              }
+            }
+          ],
+          "wer": {
+            "edits": 0,
+            "refWords": 25,
+            "hypWords": 25,
+            "werPct": 0
+          }
+        },
+        "mls_de": {
+          "language": "de",
+          "detectedLanguage": "de",
+          "detectedLanguageProb": 0.9995,
+          "durationSec": 14.35,
+          "medianSec": 0.719,
+          "minSec": 0.718,
+          "maxSec": 0.74,
+          "speedX": 19.96,
+          "text": "also bei ihren technischen kenntnissen und ihrer erfindungsgabe auf diesem gebiet glaubt der lord keinen besseren ingenieur und kapitän für sein weltschiff finden zu können als sie",
+          "perRun": [
+            {
+              "elapsedSec": 0.74,
+              "text": "also bei ihren technischen kenntnissen und ihrer erfindungsgabe auf diesem gebiet glaubt der lord keinen besseren ingenieur und kapitän für sein weltschiff finden zu können als sie",
+              "wer": {
+                "edits": 0,
+                "refWords": 27,
+                "hypWords": 27,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.719,
+              "text": "also bei ihren technischen kenntnissen und ihrer erfindungsgabe auf diesem gebiet glaubt der lord keinen besseren ingenieur und kapitän für sein weltschiff finden zu können als sie",
+              "wer": {
+                "edits": 0,
+                "refWords": 27,
+                "hypWords": 27,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.718,
+              "text": "also bei ihren technischen kenntnissen und ihrer erfindungsgabe auf diesem gebiet glaubt der lord keinen besseren ingenieur und kapitän für sein weltschiff finden zu können als sie",
+              "wer": {
+                "edits": 0,
+                "refWords": 27,
+                "hypWords": 27,
+                "werPct": 0
+              }
+            }
+          ],
+          "wer": {
+            "edits": 0,
+            "refWords": 27,
+            "hypWords": 27,
+            "werPct": 0
+          }
+        },
+        "mls_fr": {
+          "language": "fr",
+          "detectedLanguage": "fr",
+          "detectedLanguageProb": 1,
+          "durationSec": 12.66,
+          "medianSec": 0.793,
+          "minSec": 0.79,
+          "maxSec": 0.793,
+          "speedX": 15.96,
+          "text": "la nuit suivante appela sa soeur quand il en fut temps si vous ne dormez pas ma soeur lui dit-elle je vous prie en attendant le jour qui paraîtra bientôt de continuer le conte du pêcheur",
+          "perRun": [
+            {
+              "elapsedSec": 0.793,
+              "text": "la nuit suivante appela sa soeur quand il en fut temps si vous ne dormez pas ma soeur lui dit-elle je vous prie en attendant le jour qui paraîtra bientôt de continuer le conte du pêcheur",
+              "wer": {
+                "edits": 0,
+                "refWords": 37,
+                "hypWords": 37,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.793,
+              "text": "la nuit suivante appela sa soeur quand il en fut temps si vous ne dormez pas ma soeur lui dit-elle je vous prie en attendant le jour qui paraîtra bientôt de continuer le conte du pêcheur",
+              "wer": {
+                "edits": 0,
+                "refWords": 37,
+                "hypWords": 37,
+                "werPct": 0
+              }
+            },
+            {
+              "elapsedSec": 0.79,
+              "text": "la nuit suivante appela sa soeur quand il en fut temps si vous ne dormez pas ma soeur lui dit-elle je vous prie en attendant le jour qui paraîtra bientôt de continuer le conte du pêcheur",
+              "wer": {
+                "edits": 0,
+                "refWords": 37,
+                "hypWords": 37,
+                "werPct": 0
+              }
+            }
+          ],
+          "wer": {
+            "edits": 0,
+            "refWords": 37,
+            "hypWords": 37,
+            "werPct": 0
+          }
+        }
+      },
+      "interview30m": {
+        "modelId": "Systran/faster-whisper-large-v3",
+        "durationSec": 1800,
+        "trials": [
+          {
+            "run": 1,
+            "elapsedSec": 24.01,
+            "speedX": 74.97,
+            "segmentCount": 61,
+            "wordCount": 4137,
+            "detectedLanguage": "en",
+            "excerptStart": "I'm Patricia Phelps. I'm a product manager at CompuServe. I've worked here a little over 17 years now. The past, I think, nine years, I've been involved with the CB simulator. I've watched it grow from two and three customers a night to the point where now you log on and there ma"
+          }
+        ],
+        "medianSec": 24.01,
+        "speedX": 74.97
+      }
+    }
+  ]
+}

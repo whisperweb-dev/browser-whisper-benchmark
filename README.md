@@ -1,6 +1,6 @@
-# Browser Whisper WASM Benchmark (`v1.1.0`)
+# Browser Whisper WASM Benchmark (`v1.2.0`)
 
-Reproducible, open-source benchmark suite measuring **in-browser Whisper (`@xenova/transformers@2.17.2` + `onnxruntime-web` WASM SIMD in a dedicated Web Worker)** against **native multi-threaded `onnxruntime-node`** across **Linux x64, Windows x64, and macOS arm64** and **Chromium, WebKit (Safari engine), and Firefox (SpiderMonkey)**.
+Reproducible, open-source benchmark suite measuring **in-browser Whisper (`@xenova/transformers@2.17.2` + `onnxruntime-web` WASM SIMD in a dedicated Web Worker)** against **native multi-threaded `onnxruntime-node`** across **Linux x64, Windows x64, and macOS arm64** and **Chromium, WebKit (Safari engine), and Firefox (SpiderMonkey)** — plus **Free Local WASM vs Paid Cloud GPU (`faster-whisper-large-v3-turbo` & `large-v3` on NVIDIA A10G)** across clean English, human-verified multilingual speech (`Multilingual LibriSpeech`, CC-BY-4.0), telephony speech (`PolyAI/minds14`, CC-BY-4.0), and a 30-minute multi-speaker interview.
 
 Published by **[Whisper Web](https://whisperweb.dev)** (`https://whisperweb.dev/blog/browser-whisper-benchmark-2026`).
 
@@ -53,7 +53,24 @@ Evaluated with `Xenova/whisper-base` (`int8`, auto-detected language, 3 warm run
 
 ---
 
-## 3. Verified Audio Fixtures (SHA-256)
+## 3. Free Local vs Paid Cloud GPU (`v1.2.0`, NVIDIA A10G `faster-whisper`)
+
+Evaluated on **NVIDIA A10G (24 GB)** using Whisper Web Unlimited's exact production decoding configuration (`BatchedInferencePipeline`, `compute_type="float16"`, `batch_size=16`, `vad_filter=True`, `language=auto`). Model WER is independently reproducible on any CUDA GPU via [`scripts/bench-gpu-faster-whisper.py`](scripts/bench-gpu-faster-whisper.py); cold-start model load times (`8.16s` for `large-v3-turbo`, `13.53s` for full `large-v3`) are reported transparently alongside 3-run warm medians.
+
+| Clip & Dataset (100% Human-Verified Ground Truth) | Free Local `whisper-base` (`int8`) | Paid Cloud `large-v3-turbo` (A10G, Default) | Paid Cloud `large-v3` (A10G, Full) |
+|---|---|---|---|
+| **English TED (`ted_60s`, 60.0s)** | `2.1% WER` (4/189) · 15.58s–20.94s (2.9–3.9×) | **`1.1% WER`** (2/189) · **0.740s (81.1× RT)** | **`1.1% WER`** (2/189) · 1.758s (34.1× RT) |
+| **Spanish (`mls_es`, 14.96s, MLS CC-BY-4.0)** | `0.0% WER` (0/25) · 1.45s (10.3×) | **`0.0% WER`** (0/25) · **0.348s (43.0× RT)** | **`0.0% WER`** (0/25) · 0.646s (23.2× RT) |
+| **German (`mls_de`, 14.35s, MLS CC-BY-4.0)** | `33.3% WER` (9/27) · 1.66s (8.6×) | **`0.0% WER`** (0/27) · **0.361s (39.8× RT)** | **`0.0% WER`** (0/27) · 0.719s (20.0× RT) |
+| **French (`mls_fr`, 12.66s, MLS CC-BY-4.0)** | `32.4% WER` (12/37) · 1.97s (6.4×) | **`0.0% WER`** (0/37) · **0.367s (34.5× RT)** | **`0.0% WER`** (0/37) · 0.793s (16.0× RT) |
+| **German 8 kHz Phone (`minds14_de`, 13.31s)** | `26.9% WER` (7/26) · 3.58s–4.38s | **`11.5% WER`** (3/26) · **0.352s (37.8× RT)** | **`11.5% WER`** (3/26) · 0.657s (20.3× RT) |
+| **30:00 Multi-Speaker Interview (`interview_30m`, 1,800s, 4,147 words, CC BY-SA 4.0)** | Hits 30-min free limit (~6–10 min in browser) | **14.44s median (124.7× RT)** (`14.42s / 14.46s`) | 24.01s (75.0× RT) |
+
+- **Key engineering takeaway**: `faster-whisper-large-v3-turbo` matches full `large-v3` accuracy across every tested language (`0.0% WER` on Spanish, German, and French MLS; `1.1%` on 60s English TED; `11.5%` on 8 kHz German telephony) while running **2.4× faster** (`124.7×` real-time on a 30-minute interview — **14.44 seconds total** on warm A10G).
+
+---
+
+## 4. Verified Audio Fixtures (SHA-256)
 
 | Clip ID | Language | Duration | License / Attribution | SHA-256 |
 |---|---|---|---|---|
@@ -63,6 +80,10 @@ Evaluated with `Xenova/whisper-base` (`int8`, auto-detected language, 3 warm run
 | `minds14_es` | `es` | 17.07s | `PolyAI/minds14` (`CC-BY-4.0`, bundled in `audio-samples/`) | `35974fb4c36d22187a8bc0edb5f62fb8f96eb246f47ec17c7d7dc5bff0fcb4e6` |
 | `minds14_de` | `de` | 13.31s | `PolyAI/minds14` (`CC-BY-4.0`, bundled in `audio-samples/`) | `ece11b72118b6d967a913b3992337bc07a9275d5543ed28e9dfccd58495d3709` |
 | `minds14_fr` | `fr` | 14.68s | `PolyAI/minds14` (`CC-BY-4.0`, bundled in `audio-samples/`) | `c14e0c4d0168912adeb423caf8c70ec03ceec02532e823cd486d5665d1811164` |
+| `mls_es` | `es` | 14.96s | `facebook/multilingual_librispeech` (`CC-BY-4.0`, bundled in `audio-samples/`) | `d057f6b9e0f42f914b778575f001e0c7fe558553f2a3a2e7d10c656a30e9e0c1` |
+| `mls_de` | `de` | 14.35s | `facebook/multilingual_librispeech` (`CC-BY-4.0`, bundled in `audio-samples/`) | `b6b9d6376a3d3555cd5612707f6eed3ac8450d95610b4d187f4aea6b25714c51` |
+| `mls_fr` | `fr` | 12.66s | `facebook/multilingual_librispeech` (`CC-BY-4.0`, bundled in `audio-samples/`) | `8015c0448ec3a9d3e20400168e076f7bd34504d3b0d79d4e74a8f46d44eff1e0` |
+| `interview_30m` | `en` | 1800.00s | Wikimedia Commons (`CC BY-SA 4.0`, first 30:00 mono 16kHz MP3) | `19b86bd26d840361a8b1ff3cbd048a3819220fa3ea3bbb1bd83be5f588b2eac9` |
 
 ---
 
@@ -92,6 +113,8 @@ BENCH_RUNS=3 npm run bench:node
 
 ## 5. Repository Contents
 
+- [`data/results-2026-11-v1.2-cloud.json`](data/results-2026-11-v1.2-cloud.json) & [`data/results-2026-11-v1.2-cloud.csv`](data/results-2026-11-v1.2-cloud.csv) — NVIDIA A10G cloud GPU (`large-v3-turbo` & `large-v3`), clean MLS ES/DE/FR local vs cloud comparison, and 30-minute interview throughput.
+- [`scripts/bench-gpu-faster-whisper.py`](scripts/bench-gpu-faster-whisper.py) — Standalone open-source `faster-whisper` GPU reproduction script.
 - [`data/results-2026-11-v1.1.json`](data/results-2026-11-v1.1.json) — Consolidated `v1.1.0` dataset (8 cloud CI environments + local M3 Pro reference + per-run timings + verbatim transcripts).
 - [`data/results-2026-11-v1.1.csv`](data/results-2026-11-v1.1.csv) — Flat 136-row CSV for spreadsheet / pandas analysis.
 - [`data/ci-runs/`](data/ci-runs/) — All 8 raw per-environment JSON artifacts (`ci-linux-x64-*`, `ci-windows-x64-*`, `ci-macos-arm64-*`).

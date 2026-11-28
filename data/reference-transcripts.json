@@ -20,7 +20,7 @@
       "url": "https://cdn.whisperweb.dev/assets/samples/jfk.wav",
       "license": "Public domain (1961 US Presidential Inaugural Address)",
       "sha256": "aa81c2552465568567e670f3823117e633900d16bd6202346a72f3c8464c74c8",
-      "durationSec": 11.0,
+      "durationSec": 11,
       "referenceTranscript": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country"
     },
     {
@@ -31,7 +31,7 @@
       "url": "https://cdn.whisperweb.dev/assets/samples/ted_60_16k.wav",
       "license": "TED talk excerpt (public benchmark clip)",
       "sha256": "c118a98686f286284bf8d69a9049ef48e3031338609d9db970fb00ec7ab04948",
-      "durationSec": 60.0,
+      "durationSec": 60,
       "referenceTranscript": "So in college, I was a government major, which means I had to write a lot of papers. Now, when a normal student writes a paper, they might spread the work out a little like this. So, you know, you get started maybe a little slowly, but you get enough done in the first week that, with some heavier days later on, everything gets done and things stay civil. And I would want to do that like that. That would be the plan. I would have it all ready to go, but then actually, the paper would come along, and then I would kind of do this. And that would happen every single paper. But then came my 90-page senior thesis, a paper you are supposed to spend a year on. I knew for a paper like that, my normal workflow was not an option, it was way too big a project. So I planned things out, and I decided I kind of had to go something like this. This is how the year would go. So I would start off light, and I would bump it up."
     },
     {
@@ -69,6 +69,36 @@
       "sha256": "c14e0c4d0168912adeb423caf8c70ec03ceec02532e823cd486d5665d1811164",
       "durationSec": 14.68,
       "referenceTranscript": "bonjour ok je vais changer d'adresse et je voulais savoir quelles étaient les démarches à faire quelque chose à faire ou pas"
+    },
+    {
+      "id": "mls_es",
+      "language": "es",
+      "durationSec": 14.96,
+      "localPath": "audio-samples/mls_es_16k.wav",
+      "sha256": "d057f6b9e0f42f914b778575f001e0c7fe558553f2a3a2e7d10c656a30e9e0c1",
+      "license": "CC-BY-4.0",
+      "source": "facebook/multilingual_librispeech (spanish/test)",
+      "referenceTranscript": "como todas las penas aunque tantas son una sola pena una sola infinita soberana la pena de vivir llevando al todo temblando ante la nada"
+    },
+    {
+      "id": "mls_de",
+      "language": "de",
+      "durationSec": 14.35,
+      "localPath": "audio-samples/mls_de_16k.wav",
+      "sha256": "b6b9d6376a3d3555cd5612707f6eed3ac8450d95610b4d187f4aea6b25714c51",
+      "license": "CC-BY-4.0",
+      "source": "facebook/multilingual_librispeech (german/test)",
+      "referenceTranscript": "also bei ihren technischen kenntnissen und ihrer erfindungsgabe auf diesem gebiet glaubt der lord keinen besseren ingenieur und kapitän für sein weltschiff finden zu können als sie"
+    },
+    {
+      "id": "mls_fr",
+      "language": "fr",
+      "durationSec": 12.66,
+      "localPath": "audio-samples/mls_fr_16k.wav",
+      "sha256": "8015c0448ec3a9d3e20400168e076f7bd34504d3b0d79d4e74a8f46d44eff1e0",
+      "license": "CC-BY-4.0",
+      "source": "facebook/multilingual_librispeech (french/test)",
+      "referenceTranscript": "la nuit suivante appela sa soeur quand il en fut temps si vous ne dormez pas ma soeur lui dit-elle je vous prie en attendant le jour qui paraîtra bientôt de continuer le conte du pêcheur"
     }
   ]
 }

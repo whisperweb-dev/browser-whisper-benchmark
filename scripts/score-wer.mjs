@@ -61,5 +61,19 @@ if (fs.existsSync(v10Path)) {
   }
 }
 
-console.log(`Verified ${totalChecked} transcript WER entries across v1.0.0 + v1.1.0 (${mismatches} mismatches).`);
+// 3. Verify v1.2.0 NVIDIA A10G cloud + clean MLS multilingual dataset
+const v12Path = path.resolve("data/results-2026-11-v1.2-cloud.json");
+if (fs.existsSync(v12Path)) {
+  const v12 = JSON.parse(fs.readFileSync(v12Path, "utf8"));
+  for (const model of v12.cloudModels || []) {
+    for (const [clipId, entry] of Object.entries(model.clips || {})) {
+      checkEntry(`cloud-a10g-${model.id}`, model.id, clipId, entry);
+    }
+  }
+  for (const [clipId, entry] of Object.entries(v12.localMlsBaseline?.clips || {})) {
+    checkEntry("local-m3pro-mls", v12.localMlsBaseline.modelId, clipId, entry);
+  }
+}
+
+console.log(`Verified ${totalChecked} transcript WER entries across v1.0.0 + v1.1.0 + v1.2.0 (${mismatches} mismatches).`);
 if (mismatches > 0) process.exit(1);
